@@ -1,0 +1,3296 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gururishi Yadav Gollapalli — Power, Control &amp; Embedded Systems</title>
+  <meta name="description" content="Portfolio of Gururishi Yadav Gollapalli — M.Sc. Power Engineering at BTU Cottbus-Senftenberg, Ex-CTO at Robomonk.ai, NASA Space Apps 2026 Galactic Problem Solver, and Founder of Air Engineering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       Design Tokens: Midnight Obsidian & Electric Sapphire (Default Dark)
+       ========================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg-primary: #000000;
+      --bg-secondary: #07090e;
+      --bg-elevated: rgba(14, 18, 28, 0.74);
+      --bg-elevated-solid: #0d111b;
+      --bg-glass: rgba(7, 9, 14, 0.78);
+      --bg-pill: rgba(255, 255, 255, 0.06);
+
+      --text-primary: #f5f5f7;
+      --text-secondary: #86868b;
+      --text-tertiary: #636369;
+
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+
+      --accent-blue: #2997ff;
+      --accent-blue-alt: #0a84ff;
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-soft: rgba(41, 151, 255, 0.14);
+      --accent-glow: rgba(41, 151, 255, 0.32);
+
+      --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --shadow-card-hover: 0 24px 56px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(41, 151, 255, 0.3);
+      --shadow-modal: 0 36px 96px rgba(0, 0, 0, 0.82);
+
+      --spotlight-color: rgba(41, 151, 255, 0.16);
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-pill: 9999px;
+
+      --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+      --nav-height: 54px;
+    }
+
+    /* Apple Silver Light Theme */
+    [data-theme="light"] {
+      --bg-primary: #fbfbfd;
+      --bg-secondary: #f2f3f7;
+      --bg-elevated: rgba(255, 255, 255, 0.86);
+      --bg-elevated-solid: #ffffff;
+      --bg-glass: rgba(251, 251, 253, 0.82);
+      --bg-pill: rgba(0, 0, 0, 0.045);
+
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #86868b;
+
+      --border-hairline: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.15);
+
+      --accent-blue: #0071e3;
+      --accent-blue-alt: #0066cc;
+      --accent-cyan: #0284c7;
+      --accent-indigo: #4f46e5;
+      --accent-soft: rgba(0, 113, 227, 0.1);
+      --accent-glow: rgba(0, 113, 227, 0.2);
+
+      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-card-hover: 0 20px 44px rgba(0, 0, 0, 0.09), 0 0 0 1px rgba(0, 113, 227, 0.24);
+      --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.2);
+
+      --spotlight-color: rgba(0, 113, 227, 0.09);
+    }
+
+    /* ==========================================================================
+       Reset & Base
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      scroll-padding-top: calc(var(--nav-height) + 20px);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.38s var(--ease-apple), color 0.38s var(--ease-apple);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       Top Scroll-Progress Hairline Bar
+       ========================================================================== */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 999;
+      background: linear-gradient(90deg, #0a84ff 0%, #2997ff 50%, #38bdf8 100%);
+      box-shadow: 0 0 14px rgba(41, 151, 255, 0.75);
+      pointer-events: none;
+      transition: width 0.06s linear;
+    }
+
+    /* ==========================================================================
+       Sticky Frosted-Glass Navbar
+       ========================================================================== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: var(--bg-glass);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.35s var(--ease-apple), border-color 0.35s var(--ease-apple);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-brand span {
+      color: var(--accent-blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s var(--ease-apple);
+      padding: 6px 2px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      background: var(--bg-pill);
+      border: 1px solid var(--border-hairline);
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--text-primary);
+      transform: scale(1.05);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      z-index: 99;
+      background: var(--bg-glass);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 14px 24px 22px;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-apple), transform 0.28s var(--ease-spring);
+    }
+
+    .mobile-nav.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .mobile-nav a {
+      font-size: 16px;
+      font-weight: 500;
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+    }
+
+    .mobile-nav a:last-child {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       Buttons
+       ========================================================================== */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-alt));
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(41, 151, 255, 0.42);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      transition: transform 0.22s var(--ease-spring), border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+      background: var(--accent-soft);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 11px 14px;
+      border-radius: var(--radius-pill);
+      color: var(--accent-blue);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--accent-soft);
+    }
+
+    /* ==========================================================================
+       1. Hero Section + Interactive Canvas + Animated Portrait Frame
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding: 76px 0 68px;
+      overflow: hidden;
+    }
+
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.78;
+    }
+
+    .hero-ambient {
+      position: absolute;
+      top: -180px;
+      right: -120px;
+      width: 680px;
+      height: 680px;
+      background: radial-gradient(circle, rgba(41, 151, 255, 0.16) 0%, rgba(129, 140, 248, 0.05) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.92fr;
+      gap: 52px;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #30d158;
+      box-shadow: 0 0 0 4px rgba(48, 209, 88, 0.22);
+      animation: pulseDot 2.4s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.22); }
+      50% { box-shadow: 0 0 0 6px rgba(48, 209, 88, 0.06); }
+    }
+
+    .hero-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 4.7vw, 3.85rem);
+      font-weight: 700;
+      letter-spacing: -0.038em;
+      line-height: 1.06;
+      margin-bottom: 18px;
+      background: linear-gradient(180deg, var(--text-primary) 28%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    [data-theme="light"] .hero-title {
+      background: linear-gradient(180deg, #1d1d1f 35%, #48484f 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .role-cycler-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 30px;
+      margin-bottom: 18px;
+    }
+
+    .role-indicator {
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+      flex-shrink: 0;
+    }
+
+    .role-cycler {
+      font-size: clamp(0.98rem, 1.7vw, 1.15rem);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--accent-cyan);
+      transition: opacity 0.34s var(--ease-apple), transform 0.34s var(--ease-spring);
+    }
+
+    .role-cycler.switching {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .hero-bio {
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--text-secondary);
+      max-width: 570px;
+      margin-bottom: 32px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Animated Portrait Frame */
+    .portrait-column {
+      display: flex;
+      justify-content: center;
+      position: relative;
+      perspective: 1100px;
+    }
+
+    .portrait-tilt-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 370px;
+      transition: transform 0.18s ease-out;
+      transform-style: preserve-3d;
+    }
+
+    .portrait-glow-ring {
+      position: relative;
+      border-radius: 34px;
+      padding: 2.5px;
+      background: var(--border-hairline);
+      overflow: hidden;
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.58), 0 0 48px rgba(41, 151, 255, 0.18);
+    }
+
+    .portrait-glow-ring::before {
+      content: "";
+      position: absolute;
+      inset: -60%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(41, 151, 255, 0.9) 55deg,
+        rgba(56, 189, 248, 0.95) 95deg,
+        rgba(129, 140, 248, 0.7) 130deg,
+        transparent 165deg,
+        transparent 245deg,
+        rgba(41, 151, 255, 0.45) 305deg,
+        transparent 360deg
+      );
+      animation: rotateBorder 8s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes rotateBorder {
+      to { transform: rotate(360deg); }
+    }
+
+    .portrait-card {
+      position: relative;
+      z-index: 1;
+      border-radius: 31px;
+      aspect-ratio: 4 / 4.75;
+      background: linear-gradient(160deg, #0c1426 0%, #050811 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: opacity 0.4s ease, transform 0.5s var(--ease-spring);
+    }
+
+    .portrait-card:hover #profile-photo {
+      transform: scale(1.02);
+    }
+
+    .portrait-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 30%, rgba(41, 151, 255, 0.18) 0%, #090e1c 70%);
+      transition: opacity 0.35s ease;
+    }
+
+    .portrait-fallback.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .fallback-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #f5f5f7;
+      margin: 14px 0 4px;
+    }
+
+    .fallback-sub {
+      font-size: 12.5px;
+      color: #86868b;
+      margin-bottom: 18px;
+      max-width: 240px;
+    }
+
+    .photo-preview-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(41, 151, 255, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #e0f2fe;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .photo-preview-btn:hover {
+      background: rgba(41, 151, 255, 0.34);
+      transform: translateY(-1px);
+    }
+
+    .photo-corner-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 4;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(5, 7, 13, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f5f5f7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .portrait-card.has-photo:hover .photo-corner-btn,
+    .photo-corner-btn:focus-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .photo-corner-btn:hover {
+      background: var(--accent-blue);
+      transform: scale(1.06);
+    }
+
+    /* Floating Glass Telemetry Pills */
+    .floating-pill {
+      position: absolute;
+      z-index: 5;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 17, 32, 0.82);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      color: #f5f5f7;
+      font-size: 11.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    [data-theme="light"] .floating-pill {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(0, 0, 0, 0.1);
+      color: #1d1d1f;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .pill-top-left {
+      top: 18px;
+      left: -26px;
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .pill-mid-right {
+      top: 48%;
+      right: -28px;
+      animation: floatSlow 6.5s ease-in-out 1s infinite;
+    }
+
+    .pill-bottom-left {
+      bottom: 20px;
+      left: -20px;
+      animation: floatSlow 6s ease-in-out 2s infinite;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Animated Counter Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .metric-card {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      transition: border-color 0.25s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .metric-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .metric-val {
+      font-size: 1.48rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-label {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       Section Headers
+       ========================================================================== */
+    .section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    .section-alt {
+      background: var(--bg-secondary);
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .section-header {
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.95rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.034em;
+      line-height: 1.08;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      font-size: 16.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       2. Flagship Spotlight — LUNARIS (Obsidian Pro)
+       ========================================================================== */
+    .lunaris-section {
+      background: #03050a;
+      color: #f5f5f7;
+      padding: 104px 0;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .lunaris-section::before {
+      content: "";
+      position: absolute;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 960px;
+      height: 520px;
+      background: radial-gradient(ellipse at center, rgba(41, 151, 255, 0.16) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .lunaris-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nasa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(41, 151, 255, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .lunaris-title {
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      font-weight: 700;
+      letter-spacing: -0.038em;
+      line-height: 1.06;
+      background: linear-gradient(180deg, #ffffff 28%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      max-width: 740px;
+    }
+
+    .lunaris-panel {
+      position: relative;
+      z-index: 1;
+      background: rgba(11, 17, 32, 0.74);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.65);
+    }
+
+    .pipeline-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .pipe-step {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .pipe-step.active {
+      background: rgba(41, 151, 255, 0.12);
+      border-color: rgba(56, 189, 248, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .pipe-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #38bdf8;
+      margin-bottom: 5px;
+    }
+
+    .pipe-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f5f5f7;
+      line-height: 1.35;
+    }
+
+    .lunaris-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      margin-bottom: 24px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .seg-tab {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      color: #a1a1a6;
+      transition: all 0.25s var(--ease-apple);
+    }
+
+    .seg-tab:hover {
+      color: #ffffff;
+    }
+
+    .seg-tab.active {
+      background: #ffffff;
+      color: #05070d;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .live-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #30d158;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(48, 209, 88, 0.1);
+      border: 1px solid rgba(48, 209, 88, 0.25);
+    }
+
+    .lunaris-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .telemetry-canvas-box {
+      background: #050811;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .telemetry-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .telemetry-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f5f5f7;
+    }
+
+    .telemetry-unit {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #86868b;
+    }
+
+    #lunarisCanvas {
+      width: 100%;
+      height: 210px;
+      display: block;
+    }
+
+    .lunaris-specs-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .lunaris-desc {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #a1a1a6;
+    }
+
+    .spec-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .spec-tile {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .spec-k {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #86868b;
+      margin-bottom: 5px;
+    }
+
+    .spec-v {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       3. Engineering Projects Bento Grid + Filter Tabs
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      transition: all 0.22s var(--ease-apple);
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .bento-card {
+      position: relative;
+      grid-column: span 6;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.3s var(--ease-spring), border-color 0.25s ease;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .bento-card.hidden-card {
+      display: none;
+    }
+
+    .bento-card::before,
+    .cap-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(460px circle at var(--mx) var(--my), var(--spotlight-color), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bento-card:hover::before,
+    .cap-card:hover::before {
+      opacity: 1;
+    }
+
+    .bento-card:hover {
+      box-shadow: var(--shadow-card-hover);
+      border-color: rgba(41, 151, 255, 0.35);
+    }
+
+    .bento-card > *,
+    .cap-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bento-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .bento-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bento-tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-pill);
+      border: 1px solid var(--border-hairline);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .bento-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.024em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.28;
+    }
+
+    .bento-desc {
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--text-secondary);
+    }
+
+    .bento-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--bg-pill);
+      border: 1px solid var(--border-hairline);
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .plus-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .bento-card:hover .plus-circle {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+      transform: scale(1.08);
+    }
+
+    /* ==========================================================================
+       4. Air Engineering Publication Spotlight
+       ========================================================================== */
+    .air-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      padding: 44px 42px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    #airCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.58;
+    }
+
+    .air-content,
+    .air-cta-col {
+      position: relative;
+      z-index: 1;
+    }
+
+    .air-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-cyan);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .air-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .air-desc {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 600px;
+    }
+
+    .air-cta-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .air-url {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       5. Technical Stack, Abilities & Skills (4-Pillar Spec Grid + Languages)
+       ========================================================================== */
+    .spec-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .cap-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-top: 2px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      transition: transform 0.25s var(--ease-spring), border-color 0.25s ease, box-shadow 0.25s ease;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .cap-card:hover {
+      border-color: rgba(41, 151, 255, 0.35);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .cap-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .cap-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.018em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .cap-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cap-tag {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      background: var(--bg-pill);
+      border: 1px solid var(--border-hairline);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .languages-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 18px 24px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .lang-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-cyan);
+    }
+
+    .lang-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .lang-item {
+      font-size: 13.5px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .lang-item span {
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* ==========================================================================
+       6. Experience, Education & Certifications
+       ========================================================================== */
+    .two-col-timeline {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+    }
+
+    .col-kicker {
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-cyan);
+      margin-bottom: 20px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tl-item {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-blue);
+      transition: transform 0.24s var(--ease-spring), border-color 0.24s ease;
+    }
+
+    .tl-item:hover {
+      transform: translateX(4px);
+      border-color: var(--border-strong);
+      border-left-color: var(--accent-cyan);
+    }
+
+    .tl-role {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .tl-org {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .tl-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+    }
+
+    .tl-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .inline-ext {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent-cyan);
+    }
+
+    .inline-ext:hover {
+      text-decoration: underline;
+    }
+
+    .drawer-toggle {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-pill);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .drawer-toggle:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-blue);
+    }
+
+    .earlier-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .earlier-drawer.open {
+      display: flex;
+    }
+
+    .cert-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .cert-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      transition: transform 0.22s var(--ease-spring), border-color 0.22s ease;
+    }
+
+    a.cert-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+    }
+
+    .cert-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .cert-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       7. Contact & Footer
+       ========================================================================== */
+    .contact-section {
+      padding: 96px 0 52px;
+      text-align: center;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .contact-title {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.036em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .focus-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 780px;
+      margin: 0 auto 34px;
+    }
+
+    .focus-chip {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent-cyan);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 900px;
+      margin: 0 auto 64px;
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 19px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: transform 0.22s var(--ease-spring), border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .contact-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+      background: var(--accent-soft);
+    }
+
+    .contact-pill svg {
+      color: var(--accent-cyan);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 24px;
+      font-size: 13px;
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       Frosted-Glass Project Detail Modal
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(2, 4, 10, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s var(--ease-apple);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-elevated-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: var(--shadow-modal);
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.32s var(--ease-spring);
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-pill);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .modal-affil {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      padding-right: 36px;
+      line-height: 1.25;
+    }
+
+    .modal-summary {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .modal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-pill);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 20px;
+    }
+
+    .modal-list li {
+      font-size: 13.5px;
+      color: var(--text-primary);
+      display: flex;
+      gap: 9px;
+      line-height: 1.5;
+    }
+
+    .modal-list li::before {
+      content: "→";
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    /* ==========================================================================
+       Floating Toast Pill
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 300;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #f5f5f7;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.3s var(--ease-spring);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       Scroll Reveal Animations
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.72s var(--ease-spring), transform 0.72s var(--ease-spring);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .portrait-glow-ring::before, .floating-pill, .status-dot { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+      .portrait-column {
+        order: -1;
+      }
+      .portrait-tilt-wrapper {
+        max-width: 320px;
+      }
+      .metrics-strip,
+      .pipeline-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .lunaris-grid,
+      .air-card,
+      .two-col-timeline,
+      .spec-grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .air-cta-col {
+        align-items: flex-start;
+      }
+      .bento-card {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .mobile-nav {
+        display: flex;
+      }
+      .hero {
+        padding: 48px 0;
+      }
+      .section, .lunaris-section {
+        padding: 72px 0;
+      }
+      .lunaris-panel, .air-card {
+        padding: 22px 18px;
+      }
+      .metrics-strip,
+      .pipeline-row {
+        grid-template-columns: 1fr;
+      }
+      .pill-top-left {
+        left: 8px;
+        top: 10px;
+      }
+      .pill-mid-right {
+        right: 8px;
+      }
+      .pill-bottom-left {
+        left: 8px;
+        bottom: 10px;
+      }
+      .footer {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Scroll-Progress Hairline Bar -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       Sticky Frosted-Glass Navigation Bar
+       ====================================================================== -->
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a href="#overview" class="nav-brand" aria-label="Gururishi Home">Gururishi<span>.</span></a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#lunaris">LUNARIS</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#air-engineering">Air Engineering</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Light and Dark Theme" title="Toggle theme">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="8" x2="20" y2="8"></line>
+            <line x1="4" y1="16" x2="20" y2="16"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Navigation -->
+  <nav id="mobileNav" class="mobile-nav" aria-label="Mobile Navigation">
+    <a href="#overview">Overview</a>
+    <a href="#lunaris">LUNARIS</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#air-engineering">Air Engineering</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <!-- ====================================================================
+         1. HERO SECTION
+         ==================================================================== -->
+    <section id="overview" class="hero">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-ambient" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-grid">
+          <!-- Left Column -->
+          <div class="reveal">
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Open to Werkstudent &amp; Internships in Germany &middot; Power, Control &amp; Embedded</span>
+            </div>
+
+            <div class="hero-name">Gururishi Yadav Gollapalli</div>
+            <h1 class="hero-title">Engineering intelligent power, control &amp; embedded systems.</h1>
+
+            <div class="role-cycler-wrap">
+              <span class="role-indicator" aria-hidden="true"></span>
+              <span id="roleCycler" class="role-cycler">Power Systems &amp; Grid Engineering</span>
+            </div>
+
+            <p class="hero-bio">
+              M.Sc. Power Engineering candidate at BTU Cottbus-Senftenberg (Germany) &amp; Electrical and Electronics Engineer (9.58/10 CGPA). Bridging power grids, MATLAB/Simulink control modelling, solar-EV integration, and autonomous robotics.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#projects" class="btn-primary">Explore Projects</a>
+              <a href="https://airpulse.substack.com/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                Read Air Engineering &nearr;
+              </a>
+              <a href="https://www.linkedin.com/in/gururishi/" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+                LinkedIn &nearr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Animated Portrait Frame -->
+          <div class="portrait-column reveal">
+            <div id="portraitTilt" class="portrait-tilt-wrapper">
+              <div class="floating-pill pill-top-left">
+                <span class="pill-dot" aria-hidden="true"></span>
+                <span>BTU Cottbus &middot; M.Sc.</span>
+              </div>
+              <div class="floating-pill pill-mid-right">
+                <span class="pill-dot" aria-hidden="true"></span>
+                <span>NASA Space Apps &rsquo;26</span>
+              </div>
+              <div class="floating-pill pill-bottom-left">
+                <span class="pill-dot" aria-hidden="true"></span>
+                <span>Ex-CTO &middot; Robomonk.ai</span>
+              </div>
+
+              <div class="portrait-glow-ring">
+                <div id="portraitCard" class="portrait-card">
+                  <img id="profile-photo" src="profile.jpg" alt="Gururishi Yadav Gollapalli" />
+
+                  <!-- Elegant SVG Monogram Fallback -->
+                  <div id="portraitFallback" class="portrait-fallback">
+                    <svg width="86" height="86" viewBox="0 0 86 86" fill="none" aria-hidden="true">
+                      <circle cx="43" cy="43" r="41" stroke="url(#gygGrad)" stroke-width="2" fill="rgba(41,151,255,0.08)" />
+                      <text x="50%" y="54%" text-anchor="middle" fill="#f5f5f7" font-family="Inter, sans-serif" font-weight="700" font-size="24" letter-spacing="1.5">GYG</text>
+                      <defs>
+                        <linearGradient id="gygGrad" x1="0" y1="0" x2="86" y2="86">
+                          <stop offset="0%" stop-color="#2997ff" />
+                          <stop offset="100%" stop-color="#38bdf8" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <div class="fallback-name">Gururishi Yadav Gollapalli</div>
+                    <div class="fallback-sub">Save your photo as <code>profile.jpg</code> next to <code>index.html</code> for GitHub Pages.</div>
+                    <button type="button" id="previewPhotoBtn" class="photo-preview-btn">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                      </svg>
+                      <span>Preview Your Photo</span>
+                    </button>
+                  </div>
+
+                  <button type="button" id="cornerPhotoBtn" class="photo-corner-btn" aria-label="Change preview photo" title="Preview another photo">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                  </button>
+
+                  <input type="file" id="photoInput" accept="image/*" hidden />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Counter Strip -->
+        <div class="metrics-strip reveal" aria-label="Key Career Metrics">
+          <div class="metric-card">
+            <div class="metric-val"><span class="counter" data-target="9.58" data-decimals="2">0.00</span> / 10</div>
+            <div class="metric-label">B.Tech. EEE CGPA</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val"><span class="counter" data-target="7" data-decimals="0">0</span>+</div>
+            <div class="metric-label">Engineering Projects</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val"><span class="counter" data-target="1" data-decimals="0">0</span> yr <span class="counter" data-target="10" data-decimals="0">0</span> mos</div>
+            <div class="metric-label">CTO &amp; Founder&rsquo;s Office</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val"><span class="counter" data-target="2026" data-decimals="0">0</span></div>
+            <div class="metric-label">NASA Galactic Problem Solver</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. FLAGSHIP SPOTLIGHT — LUNARIS
+         ==================================================================== -->
+    <section id="lunaris" class="lunaris-section" aria-labelledby="lunarisHeading">
+      <div class="container">
+        <div class="lunaris-top reveal">
+          <div>
+            <span class="nasa-badge">NASA Space Apps Challenge 2026 &middot; Galactic Problem Solver</span>
+            <h2 id="lunarisHeading" class="lunaris-title">LUNARIS &mdash; Lunar South Pole Mission Power &amp; Survival System</h2>
+          </div>
+          <a href="https://gamagpt.github.io/Lunar-Landing/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Launch Live Mission Control &nearr;
+          </a>
+        </div>
+
+        <div class="lunaris-panel reveal">
+          <div class="pipeline-row" role="list" aria-label="LUNARIS 4-stage pipeline">
+            <div class="pipe-step active" role="listitem">
+              <div class="pipe-num">01 &middot; EPHEMERIS</div>
+              <div class="pipe-name">JPL Horizons DE440 Ephemeris</div>
+            </div>
+            <div class="pipe-step active" role="listitem">
+              <div class="pipe-num">02 &middot; TOPOGRAPHY</div>
+              <div class="pipe-name">LRO LOLA Topography Masking</div>
+            </div>
+            <div class="pipe-step" role="listitem">
+              <div class="pipe-num">03 &middot; MICROGRID</div>
+              <div class="pipe-name">MATLAB/Simulink Microgrid</div>
+            </div>
+            <div class="pipe-step" role="listitem">
+              <div class="pipe-num">04 &middot; SOLVER</div>
+              <div class="pipe-name">React/TS Auto-Tuner Solver</div>
+            </div>
+          </div>
+
+          <div class="lunaris-bar">
+            <div class="segmented" role="tablist" aria-label="LUNARIS telemetry modes">
+              <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-mode="illumination">Illumination Pipeline</button>
+              <button type="button" class="seg-tab" role="tab" aria-selected="false" data-mode="microgrid">Microgrid Model</button>
+              <button type="button" class="seg-tab" role="tab" aria-selected="false" data-mode="autotuner">Auto-Tuner Solver</button>
+            </div>
+
+            <div class="live-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="lunarisBadge">SHACKLETON RIM &middot; 89.54&deg;S</span>
+            </div>
+          </div>
+
+          <div class="lunaris-grid">
+            <div class="telemetry-canvas-box">
+              <div class="telemetry-meta">
+                <span id="telemetryTitle" class="telemetry-title">Solar Irradiance (%) &amp; Horizon Occlusion</span>
+                <span id="telemetryUnit" class="telemetry-unit">IRRADIANCE % &middot; 708 HR LUNAR CYCLE</span>
+              </div>
+              <canvas id="lunarisCanvas" aria-label="LUNARIS live telemetry waveform"></canvas>
+            </div>
+
+            <div class="lunaris-specs-col">
+              <p id="lunarisDesc" class="lunaris-desc">
+                Computes high-resolution solar irradiance windows across Lunar South Pole craters by combining JPL Horizons DE440 ephemeris vectors with LRO LOLA elevation horizon masking.
+              </p>
+              <div id="lunarisSpecs" class="spec-cards">
+                <div class="spec-tile"><div class="spec-k">Solar Irradiance</div><div class="spec-v">86.4% Peak</div></div>
+                <div class="spec-tile"><div class="spec-k">Battery SoC</div><div class="spec-v">91.2% Max</div></div>
+                <div class="spec-tile"><div class="spec-k">Power Margin</div><div class="spec-v">+3.4 kW</div></div>
+                <div class="spec-tile"><div class="spec-k">Max Eclipse</div><div class="spec-v">96.2 hrs</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. ENGINEERING PROJECTS BENTO GRID (ALL 6 LINKEDIN PROJECTS)
+         ==================================================================== -->
+    <section id="projects" class="section section-alt" aria-labelledby="projectsHeading">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <span class="eyebrow">Engineering Portfolio</span>
+            <h2 id="projectsHeading" class="section-title">Featured Engineering Projects.</h2>
+            <p class="section-subtitle">
+              Power systems, EV &amp; aerospace control modelling, solar PV integration, and embedded robotics.
+            </p>
+          </div>
+          <a href="https://www.linkedin.com/in/gururishi/details/projects/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            View All on LinkedIn &nearr;
+          </a>
+        </div>
+
+        <!-- Interactive Category Filter Tabs -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
+          <button type="button" class="filter-btn" data-filter="power">Power &amp; Solar</button>
+          <button type="button" class="filter-btn" data-filter="ev-aero">EV &amp; Aerospace</button>
+          <button type="button" class="filter-btn" data-filter="embedded">Embedded &amp; Robotics</button>
+        </div>
+
+        <div class="bento-grid" id="projectsGrid">
+          <!-- 1. FSM Aircraft Landing Gear -->
+          <article class="bento-card reveal" tabindex="0" role="button" data-category="ev-aero" data-project="fsm">
+            <div>
+              <div class="bento-top">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </div>
+                <span class="bento-tag">Skill-Lync</span>
+              </div>
+              <h3 class="bento-title">Finite State Machine-Based Aircraft Landing Gear Control System</h3>
+              <p class="bento-desc">
+                Control-system concept for aircraft landing gear operation using Finite State Machine (FSM) principles—defining operational states, control conditions, transition logic, and safe behaviour.
+              </p>
+            </div>
+            <div class="bento-footer">
+              <div class="stack-row">
+                <span class="chip">Finite State Machines</span>
+                <span class="chip">MATLAB/Simulink</span>
+                <span class="chip">Aerospace Control</span>
+              </div>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+          </article>
+
+          <!-- 2. EV Modelling and Analysis -->
+          <article class="bento-card reveal" tabindex="0" role="button" data-category="ev-aero" data-project="ev">
+            <div>
+              <div class="bento-top">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+                </div>
+                <span class="bento-tag">Skill-Lync</span>
+              </div>
+              <h3 class="bento-title">Electric Vehicle Modelling and Analysis</h3>
+              <p class="bento-desc">
+                Explored EV modelling concepts focusing on vehicle performance, electrical power requirements, energy utilisation, and the role of electrical systems in EV efficiency.
+              </p>
+            </div>
+            <div class="bento-footer">
+              <div class="stack-row">
+                <span class="chip">EV Technology</span>
+                <span class="chip">MATLAB/Simulink</span>
+                <span class="chip">Drive-Cycle</span>
+              </div>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+          </article>
+
+          <!-- 3. Solar PV-Based EV Charging Station -->
+          <article class="bento-card reveal" tabindex="0" role="button" data-category="power" data-project="solar-ev">
+            <div>
+              <div class="bento-top">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
+                </div>
+                <span class="bento-tag">Renewable Integration</span>
+              </div>
+              <h3 class="bento-title">Solar PV-Based Electric Vehicle Charging Station</h3>
+              <p class="bento-desc">
+                Integration of solar photovoltaic systems with EV charging infrastructure for sustainable transport—focusing on renewable utilisation and reducing conventional grid dependence.
+              </p>
+            </div>
+            <div class="bento-footer">
+              <div class="stack-row">
+                <span class="chip">Solar PV</span>
+                <span class="chip">EV Charging</span>
+                <span class="chip">Grid Integration</span>
+              </div>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+          </article>
+
+          <!-- 4. Power Quality Analysis -->
+          <article class="bento-card reveal" tabindex="0" role="button" data-category="power" data-project="power-quality">
+            <div>
+              <div class="bento-top">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                </div>
+                <span class="bento-tag">Narayana Eng. College</span>
+              </div>
+              <h3 class="bento-title">Power Quality Analysis and Improvement in Electrical Systems</h3>
+              <p class="bento-desc">
+                Studied voltage fluctuations, harmonics, and power factor issues in electrical power systems, exploring mitigation techniques to improve network reliability and efficiency.
+              </p>
+            </div>
+            <div class="bento-footer">
+              <div class="stack-row">
+                <span class="chip">Power Quality</span>
+                <span class="chip">Harmonics</span>
+                <span class="chip">Power Factor</span>
+              </div>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+          </article>
+
+          <!-- 5. Solar Irradiance Analysis -->
+          <article class="bento-card reveal" tabindex="0" role="button" data-category="power" data-project="irradiance">
+            <div>
+              <div class="bento-top">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"></path><path d="m4.93 4.93 2.83 2.83"></path><path d="M2 12h4"></path><path d="m19.07 4.93-2.83 2.83"></path><path d="M22 12h-4"></path><path d="M6 16a6 6 0 0 1 12 0"></path><line x1="2" y1="20" x2="22" y2="20"></line></svg>
+                </div>
+                <span class="bento-tag">Narayana Eng. College</span>
+              </div>
+              <h3 class="bento-title">Solar Irradiance Analysis for Photovoltaic Applications</h3>
+              <p class="bento-desc">
+                Analysed solar irradiance parameters and their influence on photovoltaic energy generation, exploring the relationship between radiation availability and PV system performance.
+              </p>
+            </div>
+            <div class="bento-footer">
+              <div class="stack-row">
+                <span class="chip">Solar Energy</span>
+                <span class="chip">Irradiance Modelling</span>
+                <span class="chip">PV Systems</span>
+              </div>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+          </article>
+
+          <!-- 6. Arduino-Based Robotics -->
+          <article class="bento-card reveal" tabindex="0" role="button" data-category="embedded" data-project="robotics">
+            <div>
+              <div class="bento-top">
+                <div class="bento-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line></svg>
+                </div>
+                <span class="bento-tag">Robomonk.ai &amp; TechnoTran</span>
+              </div>
+              <h3 class="bento-title">Arduino-Based Robotics and Embedded Systems</h3>
+              <p class="bento-desc">
+                Microcontroller hardware interfacing, automation, and control logic—including Clap Detection, Object Follower, Obstacle Avoidance, Line Tracking, and Z-Shape autonomous robots.
+              </p>
+            </div>
+            <div class="bento-footer">
+              <div class="stack-row">
+                <span class="chip">Arduino &amp; ESP</span>
+                <span class="chip">Embedded C</span>
+                <span class="chip">Control Logic</span>
+              </div>
+              <span class="plus-circle" aria-hidden="true">+</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. AIR ENGINEERING PUBLICATION SPOTLIGHT
+         ==================================================================== -->
+    <section id="air-engineering" class="section" aria-labelledby="airHeading">
+      <div class="container">
+        <div class="air-card reveal">
+          <canvas id="airCanvas" aria-hidden="true"></canvas>
+
+          <div class="air-content">
+            <span class="air-badge">Substack Publication &middot; Formerly HARMONICS</span>
+            <h2 id="airHeading" class="air-title">Air Engineering</h2>
+            <p class="air-desc">
+              Independent technical writing covering power engineering, global electricity infrastructure, grid storage, and practical MATLAB &amp; engineering analysis tutorials.
+            </p>
+          </div>
+
+          <div class="air-cta-col">
+            <a href="https://airpulse.substack.com/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              Read on Substack &nearr;
+            </a>
+            <span class="air-url">airpulse.substack.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. TECHNICAL STACK, ABILITIES & SKILLS (4-PILLAR SPEC GRID)
+         ==================================================================== -->
+    <section id="skills" class="section section-alt" aria-labelledby="skillsHeading">
+      <div class="container">
+        <div class="section-header reveal" style="margin-bottom: 36px;">
+          <span class="eyebrow">Capabilities &amp; Spec Sheet</span>
+          <h2 id="skillsHeading" class="section-title">Technical Stack &amp; Core Abilities.</h2>
+          <p class="section-subtitle">
+            Multidisciplinary engineering foundation across power grids, simulation, embedded hardware, and technical leadership.
+          </p>
+        </div>
+
+        <div class="spec-grid-4 reveal">
+          <div class="cap-card">
+            <div class="cap-kicker">Pillar 01</div>
+            <h3 class="cap-title">Electrical &amp; Power Engineering</h3>
+            <div class="cap-tags">
+              <span class="cap-tag">Electrical Power Systems</span>
+              <span class="cap-tag">Power Generation &amp; Transmission</span>
+              <span class="cap-tag">Power Quality &amp; Harmonics</span>
+              <span class="cap-tag">Renewable Energy &amp; Solar PV</span>
+              <span class="cap-tag">Electrical Machines &amp; Power Electronics</span>
+              <span class="cap-tag">Solar-EV Charging Systems</span>
+            </div>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-kicker">Pillar 02</div>
+            <h3 class="cap-title">Control Systems &amp; Simulation</h3>
+            <div class="cap-tags">
+              <span class="cap-tag">Control Systems Engineering</span>
+              <span class="cap-tag">MATLAB &amp; Simulink</span>
+              <span class="cap-tag">System Modelling &amp; Simulation</span>
+              <span class="cap-tag">Finite State Machine (FSM) Modelling</span>
+              <span class="cap-tag">EV Performance Modelling</span>
+              <span class="cap-tag">Engineering Analysis &amp; Testing</span>
+            </div>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-kicker">Pillar 03</div>
+            <h3 class="cap-title">Embedded Systems &amp; Robotics</h3>
+            <div class="cap-tags">
+              <span class="cap-tag">C &amp; Embedded C</span>
+              <span class="cap-tag">Arduino &amp; ESP Microcontrollers</span>
+              <span class="cap-tag">Sensors &amp; Actuators</span>
+              <span class="cap-tag">Hardware Interfacing</span>
+              <span class="cap-tag">Robotics &amp; IoT</span>
+              <span class="cap-tag">Autonomous Control Logic</span>
+            </div>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-kicker">Pillar 04</div>
+            <h3 class="cap-title">Software, Aerospace &amp; Core Abilities</h3>
+            <div class="cap-tags">
+              <span class="cap-tag">Python (MTA Certified)</span>
+              <span class="cap-tag">React &amp; TypeScript</span>
+              <span class="cap-tag">Aerospace Engineering</span>
+              <span class="cap-tag">Problem Solving &amp; Hackathons</span>
+              <span class="cap-tag">CTO &amp; Technical Leadership</span>
+              <span class="cap-tag">Technical Writing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Languages Bar -->
+        <div class="languages-bar reveal" aria-label="Languages">
+          <span class="lang-label">Languages</span>
+          <div class="lang-list">
+            <div class="lang-item">English <span>(Professional Working)</span></div>
+            <div class="lang-item">Telugu <span>(Native / Bilingual)</span></div>
+            <div class="lang-item">German <span>(Elementary)</span></div>
+            <div class="lang-item">Hindi <span>(Elementary)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. EXPERIENCE, EDUCATION & CERTIFICATIONS
+         ==================================================================== -->
+    <section id="experience" class="section" aria-labelledby="experienceHeading">
+      <div class="container">
+        <div class="section-header reveal" style="margin-bottom: 40px;">
+          <span class="eyebrow">Career &amp; Academic Track</span>
+          <h2 id="experienceHeading" class="section-title">Experience, Education &amp; Credentials.</h2>
+        </div>
+
+        <div class="two-col-timeline reveal">
+          <!-- Experience Column -->
+          <div>
+            <h3 class="col-kicker">Experience</h3>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-role">Chief Technology Officer &amp; Founder&rsquo;s Office</div>
+                <div class="tl-org">Robomonk.ai &middot; Nellore, India</div>
+                <div class="tl-meta">CTO: Aug 2024 &ndash; Apr 2026 &middot; Founder&rsquo;s Office: Jul 2024 &ndash; Jan 2026 (1 yr 10 mos)</div>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-role">Founder&rsquo;s Office</div>
+                <div class="tl-org">Technotran &middot; India</div>
+                <div class="tl-meta">Jul 2024 &ndash; Jan 2026</div>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-role">Robotics Instructor USA</div>
+                <div class="tl-org">BrightCHAMPS &middot; Remote</div>
+                <div class="tl-meta">Mar 2024 &ndash; Jul 2024</div>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-role">Member of IQAC (Internal Quality Assurance Cell)</div>
+                <div class="tl-org">Narayana Engineering College &middot; Nellore, India</div>
+                <div class="tl-meta">Jan 2022 &ndash; May 2024</div>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-role">Summer Intern</div>
+                <div class="tl-org">APGENCO &middot; Nelatur, Nellore</div>
+                <div class="tl-meta">May 2023 &ndash; Jun 2023</div>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-role">Project Trainee &mdash; Embedded Robotics &amp; Arduino IDE</div>
+                <div class="tl-org">TechnoTran Electronic Solutions</div>
+                <div class="tl-meta">Nov 2022</div>
+              </div>
+            </div>
+
+            <!-- Collapsible Earlier Internships Drawer -->
+            <button type="button" id="earlierToggle" class="drawer-toggle" aria-expanded="false" aria-controls="earlierDrawer">
+              <span>Show Earlier Internships &amp; Campus Roles (6)</span>
+              <span id="earlierChevron" aria-hidden="true">+</span>
+            </button>
+
+            <div id="earlierDrawer" class="earlier-drawer">
+              <div class="tl-item">
+                <div class="tl-role">Internship Trainee</div>
+                <div class="tl-org">Intellipaat &middot; Bengaluru</div>
+                <div class="tl-meta">Feb 2024 &ndash; Mar 2024</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-role">Internshala Student Partner</div>
+                <div class="tl-org">Internshala</div>
+                <div class="tl-meta">Aug 2023 &ndash; Oct 2023</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-role">Intern</div>
+                <div class="tl-org">Pantechelearning &middot; Online</div>
+                <div class="tl-meta">Sep 2022 &ndash; Oct 2022</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-role">Intern</div>
+                <div class="tl-org">Kodacy</div>
+                <div class="tl-meta">Jun 2022</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-role">Intern</div>
+                <div class="tl-org">lululemon &middot; Canada</div>
+                <div class="tl-meta">May 2022</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-role">Campus Ambassador</div>
+                <div class="tl-org">TechLearn.live &middot; Hyderabad</div>
+                <div class="tl-meta">Mar 2022 &ndash; Apr 2022</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education & Certifications Column -->
+          <div>
+            <h3 class="col-kicker">Education</h3>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-role">M.Sc. Power Engineering</div>
+                <div class="tl-org">Brandenburg University of Technology (BTU) Cottbus-Senftenberg</div>
+                <div class="tl-meta">Oct 2026 &ndash; Aug 2028 &middot; Electrical &amp; Power Transmission</div>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-role">Postgraduate Degree, Electric Vehicle Design &amp; Development</div>
+                <div class="tl-org">Skill-Lync</div>
+                <div class="tl-meta">Jan 2023 &ndash; Jun 2025</div>
+                <div class="tl-links">
+                  <a href="https://skill-lync.com/certificate/7vw5degkny4c6tb8" target="_blank" rel="noopener noreferrer" class="inline-ext">Verified Certificate &nearr;</a>
+                  <a href="https://skill-lync.com/profiles/guru-rishi-2atnz" target="_blank" rel="noopener noreferrer" class="inline-ext">Skill-Lync Profile &nearr;</a>
+                </div>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-role">B.Tech. Electrical &amp; Electronics Engineering</div>
+                <div class="tl-org">Narayana Engineering College, India</div>
+                <div class="tl-meta">Oct 2020 &ndash; Jun 2024 &middot; CGPA: 9.58 / 10</div>
+              </div>
+            </div>
+
+            <div class="cert-stack">
+              <h3 class="col-kicker" style="margin-bottom: 6px;">Certifications</h3>
+
+              <div class="cert-card">
+                <div>
+                  <div class="cert-title">NASA Space Apps Challenge 2026</div>
+                  <div class="cert-sub">Galactic Problem Solver</div>
+                </div>
+                <span style="color: var(--accent-cyan); font-size: 12px; font-weight: 600;">2026</span>
+              </div>
+
+              <div class="cert-card">
+                <div>
+                  <div class="cert-title">Microsoft Technology Associate (MTA)</div>
+                  <div class="cert-sub">Introduction to Programming Using Python</div>
+                </div>
+                <span style="color: var(--accent-cyan); font-size: 12px; font-weight: 600;">2022</span>
+              </div>
+
+              <a href="https://skill-lync.com/certificate/7vw5degkny4c6tb8" target="_blank" rel="noopener noreferrer" class="cert-card">
+                <div>
+                  <div class="cert-title">Skill-Lync Verified EV Design Certificate</div>
+                  <div class="cert-sub">Electric Vehicle Design &amp; Development</div>
+                </div>
+                <span style="color: var(--accent-cyan); font-size: 14px;">&nearr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. CONTACT & FOOTER
+         ==================================================================== -->
+    <section id="contact" class="contact-section" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="reveal">
+          <h2 id="contactHeading" class="contact-title">Let&rsquo;s build what&rsquo;s next.</h2>
+
+          <div class="focus-chips" aria-label="Open to work roles in Germany">
+            <span class="focus-chip">Werkstudent (Working Student)</span>
+            <span class="focus-chip">Electrical Engineering Internships</span>
+            <span class="focus-chip">Power Systems</span>
+            <span class="focus-chip">Control &amp; Automation</span>
+            <span class="focus-chip">Embedded Systems &amp; R&amp;D (Germany)</span>
+          </div>
+
+          <div class="contact-actions">
+            <button type="button" id="copyEmailBtn" class="contact-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>Copy gururishiyadav@gmail.com</span>
+            </button>
+
+            <a href="tel:+4915511561397" class="contact-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>+49 155 11561397</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/gururishi/" target="_blank" rel="noopener noreferrer" class="contact-pill">
+              <span>LinkedIn &nearr;</span>
+            </a>
+
+            <a href="https://airpulse.substack.com/" target="_blank" rel="noopener noreferrer" class="contact-pill">
+              <span>Air Engineering &nearr;</span>
+            </a>
+
+            <a href="https://gamagpt.github.io/Lunar-Landing/" target="_blank" rel="noopener noreferrer" class="contact-pill">
+              <span>LUNARIS Live &nearr;</span>
+            </a>
+
+            <a href="https://skill-lync.com/profiles/guru-rishi-2atnz" target="_blank" rel="noopener noreferrer" class="contact-pill">
+              <span>Skill-Lync Profile &nearr;</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="footer">
+          <span>&copy; 2026 Gururishi Yadav Gollapalli</span>
+          <span>Cottbus, Brandenburg, Germany</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Frosted-Glass Project Detail Modal
+       ====================================================================== -->
+  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-sheet">
+      <button type="button" id="modalClose" class="modal-close" aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div id="modalAffil" class="modal-affil"></div>
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <p id="modalSummary" class="modal-summary"></p>
+      <ul id="modalList" class="modal-list"></ul>
+
+      <div class="modal-footer">
+        <div id="modalStack" class="stack-row"></div>
+        <div id="modalLinks" style="display: flex; gap: 10px; flex-wrap: wrap;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Email copied to clipboard</span>
+  </div>
+
+  <!-- ======================================================================
+       Vanilla JavaScript: Interactive Canvases, Filters, Modals, Tilt & More
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. Scroll Progress Bar
+         -------------------------------------------------------------------- */
+      const scrollProgress = document.getElementById('scrollProgress');
+      function updateScrollProgress() {
+        const top = window.scrollY || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - window.innerHeight;
+        scrollProgress.style.width = (height > 0 ? Math.min(100, (top / height) * 100) : 0) + '%';
+      }
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      /* --------------------------------------------------------------------
+         2. Light / Dark Theme Toggle
+         -------------------------------------------------------------------- */
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const sunSVG = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+      function setTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        themeIcon.innerHTML = theme === 'dark' ? sunSVG : moonSVG;
+        try { localStorage.setItem('gyg-theme-v3', theme); } catch (e) {}
+      }
+
+      try {
+        const saved = localStorage.getItem('gyg-theme-v3');
+        if (saved === 'light' || saved === 'dark') setTheme(saved);
+      } catch (e) {}
+
+      themeToggle.addEventListener('click', function () {
+        setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      /* --------------------------------------------------------------------
+         3. Mobile Drawer Menu
+         -------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+      mobileMenuBtn.addEventListener('click', function () {
+        const open = !mobileNav.classList.contains('open');
+        mobileNav.classList.toggle('open', open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      });
+      mobileNav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          mobileNav.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         4. Portrait Loader (profile.jpg + Instant Preview Picker)
+         -------------------------------------------------------------------- */
+      const profilePhoto = document.getElementById('profile-photo');
+      const portraitCard = document.getElementById('portraitCard');
+      const portraitFallback = document.getElementById('portraitFallback');
+      const previewPhotoBtn = document.getElementById('previewPhotoBtn');
+      const cornerPhotoBtn = document.getElementById('cornerPhotoBtn');
+      const photoInput = document.getElementById('photoInput');
+
+      function showPhotoState(loaded) {
+        portraitCard.classList.toggle('has-photo', loaded);
+        portraitFallback.classList.toggle('hidden', loaded);
+        profilePhoto.style.opacity = loaded ? '1' : '0';
+      }
+
+      profilePhoto.addEventListener('load', function () {
+        if (profilePhoto.naturalWidth > 0) showPhotoState(true);
+      });
+
+      profilePhoto.addEventListener('error', function () {
+        try {
+          const cached = localStorage.getItem('gyg-preview-photo');
+          if (cached && profilePhoto.src !== cached) {
+            profilePhoto.src = cached;
+            return;
+          }
+        } catch (e) {}
+        showPhotoState(false);
+      });
+
+      if (profilePhoto.complete) {
+        if (profilePhoto.naturalWidth > 0) showPhotoState(true);
+        else {
+          try {
+            const cached = localStorage.getItem('gyg-preview-photo');
+            if (cached) profilePhoto.src = cached;
+            else showPhotoState(false);
+          } catch (e) { showPhotoState(false); }
+        }
+      }
+
+      previewPhotoBtn.addEventListener('click', function () { photoInput.click(); });
+      cornerPhotoBtn.addEventListener('click', function () { photoInput.click(); });
+
+      photoInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          profilePhoto.src = ev.target.result;
+          showPhotoState(true);
+          try { localStorage.setItem('gyg-preview-photo', ev.target.result); } catch (err) {}
+          showToast('Portrait preview loaded! Save as profile.jpg for GitHub Pages.');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      /* --------------------------------------------------------------------
+         5. Animated Hero Role Cycler
+         -------------------------------------------------------------------- */
+      const roles = [
+        'Power Systems & Grid Engineering',
+        'Control Systems & MATLAB/Simulink',
+        'Embedded Systems & Robotics',
+        'EV Modelling & Renewable Integration'
+      ];
+      const roleEl = document.getElementById('roleCycler');
+      let roleIdx = 0;
+      setInterval(function () {
+        roleEl.classList.add('switching');
+        setTimeout(function () {
+          roleIdx = (roleIdx + 1) % roles.length;
+          roleEl.textContent = roles[roleIdx];
+          roleEl.classList.remove('switching');
+        }, 320);
+      }, 3200);
+
+      /* --------------------------------------------------------------------
+         6. Scroll Reveal & Animated Counters
+         -------------------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      const counters = document.querySelectorAll('.counter');
+      let countersStarted = false;
+
+      function animateCounters() {
+        if (countersStarted) return;
+        countersStarted = true;
+        counters.forEach(function (el) {
+          const target = parseFloat(el.getAttribute('data-target'));
+          const decimals = parseInt(el.getAttribute('data-decimals'), 10) || 0;
+          const duration = 1200;
+          const start = performance.now();
+          function tick(now) {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = (target * eased).toFixed(decimals);
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              if (entry.target.classList.contains('metrics-strip')) animateCounters();
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('visible'); });
+        animateCounters();
+      }
+
+      /* --------------------------------------------------------------------
+         7. Cursor-Tracking Spotlight & 3D Tilt on Bento + Capability Cards
+         -------------------------------------------------------------------- */
+      document.querySelectorAll('.bento-card, .cap-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+          const rx = ((y / rect.height) - 0.5) * -4.5;
+          const ry = ((x / rect.width) - 0.5) * 4.5;
+          card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+        });
+        card.addEventListener('mouseleave', function () {
+          card.style.transform = '';
+        });
+      });
+
+      const portraitTilt = document.getElementById('portraitTilt');
+      if (portraitTilt) {
+        portraitTilt.addEventListener('mousemove', function (e) {
+          const rect = portraitTilt.getBoundingClientRect();
+          const rx = (((e.clientY - rect.top) / rect.height) - 0.5) * -6.5;
+          const ry = (((e.clientX - rect.left) / rect.width) - 0.5) * 6.5;
+          portraitTilt.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+        });
+        portraitTilt.addEventListener('mouseleave', function () {
+          portraitTilt.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         8. Hero 3-Phase Harmonic Power-Grid Canvas
+         -------------------------------------------------------------------- */
+      const heroCanvas = document.getElementById('heroCanvas');
+      const heroCtx = heroCanvas.getContext('2d');
+      let heroW = 0, heroH = 0, mouseX = 0.5, mouseY = 0.5;
+
+      function resizeHeroCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        heroW = heroCanvas.clientWidth;
+        heroH = heroCanvas.clientHeight;
+        heroCanvas.width = heroW * dpr;
+        heroCanvas.height = heroH * dpr;
+        heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeHeroCanvas);
+      resizeHeroCanvas();
+
+      window.addEventListener('mousemove', function (e) {
+        mouseX = e.clientX / window.innerWidth;
+        mouseY = e.clientY / window.innerHeight;
+      }, { passive: true });
+
+      function drawHeroWaves(t) {
+        heroCtx.clearRect(0, 0, heroW, heroH);
+        const isLight = root.getAttribute('data-theme') === 'light';
+        const alpha = isLight ? 0.14 : 0.24;
+        const waves = [
+          { amp: 28, freq: 0.0046, speed: 0.00055, phase: 0, color: '41, 151, 255' },
+          { amp: 22, freq: 0.0046, speed: 0.00055, phase: 2.094, color: '56, 189, 248' },
+          { amp: 18, freq: 0.0046, speed: 0.00055, phase: 4.188, color: '129, 140, 248' }
+        ];
+        const py = (mouseY - 0.5) * 26;
+        const px = (mouseX - 0.5) * 42;
+
+        waves.forEach(function (w, idx) {
+          heroCtx.beginPath();
+          for (let x = 0; x <= heroW; x += 8) {
+            const y = heroH * 0.52 + py * (idx + 1) * 0.3 +
+              Math.sin((x + px) * w.freq + t * w.speed + w.phase) * w.amp;
+            if (x === 0) heroCtx.moveTo(x, y);
+            else heroCtx.lineTo(x, y);
+          }
+          heroCtx.strokeStyle = 'rgba(' + w.color + ', ' + (alpha - idx * 0.04) + ')';
+          heroCtx.lineWidth = 1.4;
+          heroCtx.stroke();
+
+          if (idx === 0) {
+            for (let nx = 70; nx < heroW; nx += 170) {
+              const ny = heroH * 0.52 + py * 0.3 + Math.sin((nx + px) * w.freq + t * w.speed) * w.amp;
+              heroCtx.beginPath();
+              heroCtx.arc(nx, ny, 2.6, 0, Math.PI * 2);
+              heroCtx.fillStyle = 'rgba(56, 189, 248, ' + (isLight ? 0.35 : 0.6) + ')';
+              heroCtx.fill();
+            }
+          }
+        });
+        requestAnimationFrame(drawHeroWaves);
+      }
+      requestAnimationFrame(drawHeroWaves);
+
+      /* --------------------------------------------------------------------
+         9. LUNARIS Live Animated Telemetry Canvas & Mode Switcher
+         -------------------------------------------------------------------- */
+      const lunarisCanvas = document.getElementById('lunarisCanvas');
+      const lunarisCtx = lunarisCanvas.getContext('2d');
+      let lW = 0, lH = 0;
+
+      function resizeLunarisCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        lW = lunarisCanvas.clientWidth;
+        lH = lunarisCanvas.clientHeight;
+        lunarisCanvas.width = lW * dpr;
+        lunarisCanvas.height = lH * dpr;
+        lunarisCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeLunarisCanvas);
+      resizeLunarisCanvas();
+
+      const lunarisModes = {
+        illumination: {
+          stages: [0, 1],
+          badge: 'SHACKLETON RIM · 89.54°S',
+          title: 'Solar Irradiance (%) & Horizon Occlusion',
+          unit: 'IRRADIANCE % · 708 HR LUNAR CYCLE',
+          desc: 'Computes high-resolution solar irradiance windows across Lunar South Pole craters by combining JPL Horizons DE440 ephemeris vectors with LRO LOLA elevation horizon masking.',
+          specs: [
+            { k: 'Solar Irradiance', v: '86.4% Peak' },
+            { k: 'Battery SoC', v: '91.2% Max' },
+            { k: 'Power Margin', v: '+3.4 kW' },
+            { k: 'Max Eclipse', v: '96.2 hrs' }
+          ],
+          points: [0.14, 0.2, 0.78, 0.86, 0.82, 0.24, 0.22, 0.76, 0.88, 0.84, 0.2]
+        },
+        microgrid: {
+          stages: [2],
+          badge: 'SIMULINK · 120V DC BUS',
+          title: 'Battery State of Charge (%) & Thermal Survival',
+          unit: 'SOC (%) · 48 kWh LI-ION BANK',
+          desc: 'MATLAB/Simulink solar-battery microgrid model simulating MPPT PV arrays, DC bus voltage regulation, battery depth-of-discharge limits, and cryogenic lunar night heater loads.',
+          specs: [
+            { k: 'Battery SoC', v: '22.4% Min' },
+            { k: 'PV Array', v: '12.5 kWp' },
+            { k: 'Power Margin', v: '+2.8 kW' },
+            { k: 'MPPT Eff.', v: '94.8%' }
+          ],
+          points: [0.85, 0.9, 0.88, 0.8, 0.56, 0.34, 0.26, 0.48, 0.76, 0.88, 0.92]
+        },
+        autotuner: {
+          stages: [3],
+          badge: 'SOLVER CONVERGED · 14 ITER',
+          title: 'Power Margin (kW) vs. Optimal Mass Frontier',
+          unit: 'POWER MARGIN (kW) · 99.9% SURVIVAL',
+          desc: 'React + TypeScript mission-control interface with an interactive Auto-Tuner Solver that co-optimizes solar array area and battery mass for uninterrupted lunar night survival.',
+          specs: [
+            { k: 'Power Margin', v: '+4.1 kW' },
+            { k: 'Optimal PV', v: '10.8 kWp' },
+            { k: 'Battery Mass', v: '264 kg' },
+            { k: 'Survival', v: '99.9%' }
+          ],
+          points: [0.2, 0.38, 0.54, 0.66, 0.75, 0.82, 0.87, 0.9, 0.92, 0.94, 0.95]
+        }
+      };
+
+      let curPts = lunarisModes.illumination.points.slice();
+      let tgtPts = lunarisModes.illumination.points.slice();
+
+      function drawLunarisChart(t) {
+        lunarisCtx.clearRect(0, 0, lW, lH);
+        for (let i = 0; i < curPts.length; i++) curPts[i] += (tgtPts[i] - curPts[i]) * 0.08;
+
+        const padX = 16, padTop = 18, padBot = 24;
+        const cW = lW - padX * 2, cH = lH - padTop - padBot;
+
+        lunarisCtx.strokeStyle = 'rgba(255,255,255,0.07)';
+        lunarisCtx.lineWidth = 1;
+        for (let g = 0; g <= 3; g++) {
+          const gy = padTop + (cH / 3) * g;
+          lunarisCtx.beginPath();
+          lunarisCtx.moveTo(padX, gy);
+          lunarisCtx.lineTo(lW - padX, gy);
+          lunarisCtx.stroke();
+        }
+
+        const stepX = cW / (curPts.length - 1);
+        const coords = curPts.map(function (v, idx) {
+          const pulse = Math.sin(t * 0.002 + idx * 0.7) * 0.012;
+          return { x: padX + idx * stepX, y: padTop + cH * (1 - Math.max(0.05, Math.min(0.96, v + pulse))) };
+        });
+
+        const grad = lunarisCtx.createLinearGradient(0, padTop, 0, padTop + cH);
+        grad.addColorStop(0, 'rgba(41, 151, 255, 0.35)');
+        grad.addColorStop(1, 'rgba(41, 151, 255, 0)');
+
+        lunarisCtx.beginPath();
+        lunarisCtx.moveTo(coords[0].x, padTop + cH);
+        coords.forEach(function (pt, idx) {
+          if (idx === 0) lunarisCtx.lineTo(pt.x, pt.y);
+          else {
+            const prev = coords[idx - 1];
+            const cx = (prev.x + pt.x) / 2;
+            lunarisCtx.bezierCurveTo(cx, prev.y, cx, pt.y, pt.x, pt.y);
+          }
+        });
+        lunarisCtx.lineTo(coords[coords.length - 1].x, padTop + cH);
+        lunarisCtx.closePath();
+        lunarisCtx.fillStyle = grad;
+        lunarisCtx.fill();
+
+        lunarisCtx.beginPath();
+        coords.forEach(function (pt, idx) {
+          if (idx === 0) lunarisCtx.moveTo(pt.x, pt.y);
+          else {
+            const prev = coords[idx - 1];
+            const cx = (prev.x + pt.x) / 2;
+            lunarisCtx.bezierCurveTo(cx, prev.y, cx, pt.y, pt.x, pt.y);
+          }
+        });
+        lunarisCtx.strokeStyle = '#38bdf8';
+        lunarisCtx.lineWidth = 2.4;
+        lunarisCtx.stroke();
+
+        const scan = (t * 0.00018) % 1;
+        const sIdx = scan * (coords.length - 1);
+        const i0 = Math.floor(sIdx), i1 = Math.min(coords.length - 1, i0 + 1), f = sIdx - i0;
+        const sx = coords[i0].x + (coords[i1].x - coords[i0].x) * f;
+        const sy = coords[i0].y + (coords[i1].y - coords[i0].y) * f;
+
+        lunarisCtx.beginPath();
+        lunarisCtx.arc(sx, sy, 4, 0, Math.PI * 2);
+        lunarisCtx.fillStyle = '#ffffff';
+        lunarisCtx.fill();
+        lunarisCtx.beginPath();
+        lunarisCtx.arc(sx, sy, 9, 0, Math.PI * 2);
+        lunarisCtx.fillStyle = 'rgba(56, 189, 248, 0.32)';
+        lunarisCtx.fill();
+
+        requestAnimationFrame(drawLunarisChart);
+      }
+      requestAnimationFrame(drawLunarisChart);
+
+      document.querySelectorAll('.seg-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const d = lunarisModes[tab.getAttribute('data-mode')];
+          if (!d) return;
+          document.querySelectorAll('.seg-tab').forEach(function (b) {
+            const active = b === tab;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          document.querySelectorAll('.pipe-step').forEach(function (step, idx) {
+            step.classList.toggle('active', d.stages.indexOf(idx) !== -1);
+          });
+          tgtPts = d.points.slice();
+          document.getElementById('lunarisBadge').textContent = d.badge;
+          document.getElementById('telemetryTitle').textContent = d.title;
+          document.getElementById('telemetryUnit').textContent = d.unit;
+          document.getElementById('lunarisDesc').textContent = d.desc;
+          document.getElementById('lunarisSpecs').innerHTML = d.specs.map(function (s) {
+            return '<div class="spec-tile"><div class="spec-k">' + s.k + '</div><div class="spec-v">' + s.v + '</div></div>';
+          }).join('');
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         10. Air Engineering Live 3-Phase AC Sine-Wave Canvas
+         -------------------------------------------------------------------- */
+      const airCanvas = document.getElementById('airCanvas');
+      const airCtx = airCanvas.getContext('2d');
+      let aW = 0, aH = 0;
+
+      function resizeAirCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        aW = airCanvas.clientWidth;
+        aH = airCanvas.clientHeight;
+        airCanvas.width = aW * dpr;
+        airCanvas.height = aH * dpr;
+        airCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeAirCanvas);
+      resizeAirCanvas();
+
+      function drawAirWave(t) {
+        airCtx.clearRect(0, 0, aW, aH);
+        const midY = aH * 0.55;
+        const phases = [0, 2.094, 4.188];
+        const colors = ['rgba(41, 151, 255, 0.36)', 'rgba(56, 189, 248, 0.26)', 'rgba(129, 140, 248, 0.2)'];
+        phases.forEach(function (ph, i) {
+          airCtx.beginPath();
+          for (let x = 0; x <= aW; x += 6) {
+            const y = midY + Math.sin(x * 0.012 - t * 0.0018 + ph) * 26;
+            if (x === 0) airCtx.moveTo(x, y);
+            else airCtx.lineTo(x, y);
+          }
+          airCtx.strokeStyle = colors[i];
+          airCtx.lineWidth = 1.6;
+          airCtx.stroke();
+        });
+        requestAnimationFrame(drawAirWave);
+      }
+      requestAnimationFrame(drawAirWave);
+
+      /* --------------------------------------------------------------------
+         11. Project Category Filter Tabs & Frosted-Glass Detail Modals
+         -------------------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('#projectsGrid .bento-card');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          projectCards.forEach(function (card) {
+            const match = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.classList.toggle('hidden-card', !match);
+          });
+        });
+      });
+
+      const projectData = {
+        fsm: {
+          affil: 'Associated with Skill-Lync',
+          title: 'Finite State Machine-Based Aircraft Landing Gear Control System',
+          summary: 'Developed a control-system concept for aircraft landing gear operation using Finite State Machine (FSM) principles, focusing on defining operational states, control conditions, transition logic, and safe system behaviour.',
+          highlights: [
+            'Defined discrete operational states (Gear Down, Checking Before Takeoff, Raising Gear, Gear Up, Checking Before Landing, Lowering Gear).',
+            'Engineered deterministic transition conditions based on pilot lever, squat switch, and limit switch inputs.',
+            'Validated safe state transitions and fail-safe logic for aerospace control reliability.'
+          ],
+          stack: ['Finite State Machines', 'Control Systems Design', 'MATLAB/Simulink', 'Aerospace Control'],
+          links: [{ label: 'Skill-Lync Profile ↗', url: 'https://skill-lync.com/profiles/guru-rishi-2atnz' }]
+        },
+        ev: {
+          affil: 'Associated with Skill-Lync',
+          title: 'Electric Vehicle Modelling and Analysis',
+          summary: 'Explored electric vehicle modelling concepts with a focus on vehicle performance, electrical power requirements, energy utilisation, and the role of electrical systems in EV operation and efficiency.',
+          highlights: [
+            'Modelled longitudinal EV dynamics, motor torque-speed characteristics, and battery energy consumption.',
+            'Evaluated drive-cycle performance, regenerative braking, and electrical powertrain efficiency.',
+            'Earned verified postgraduate certification in Electric Vehicle Design & Development.'
+          ],
+          stack: ['Electric Vehicle Technology', 'Electrical Engineering', 'MATLAB/Simulink', 'Drive-Cycle Analysis'],
+          links: [
+            { label: 'Verified Certificate ↗', url: 'https://skill-lync.com/certificate/7vw5degkny4c6tb8' },
+            { label: 'Skill-Lync Profile ↗', url: 'https://skill-lync.com/profiles/guru-rishi-2atnz' }
+          ]
+        },
+        'solar-ev': {
+          affil: 'Renewable & Electrification Project',
+          title: 'Solar PV-Based Electric Vehicle Charging Station',
+          summary: 'Explored the integration of solar photovoltaic systems with electric vehicle charging infrastructure to promote sustainable transportation, focusing on renewable energy utilisation and reducing dependence on conventional grid electricity.',
+          highlights: [
+            'Designed solar PV generation and EV charging interface architecture for clean mobility.',
+            'Focused on maximizing renewable energy utilisation and smoothing grid load demand.',
+            'Evaluated charging system integration and sustainable power delivery.'
+          ],
+          stack: ['Solar Photovoltaic Systems', 'Electric Vehicle Technology', 'Grid Integration', 'Renewable Energy'],
+          links: [{ label: 'View on LinkedIn ↗', url: 'https://www.linkedin.com/in/gururishi/details/projects/' }]
+        },
+        'power-quality': {
+          affil: 'Associated with Narayana Engineering College',
+          title: 'Power Quality Analysis and Improvement in Electrical Systems',
+          summary: 'Studied power quality issues in electrical power systems, including voltage fluctuations, harmonics, and power factor problems, exploring techniques to improve power quality and enhance network reliability and efficiency.',
+          highlights: [
+            'Investigated harmonic distortion, voltage sags/swells, and reactive power losses.',
+            'Explored mitigation strategies including filtering and power factor correction.',
+            'Evaluated system-level improvements in electrical distribution reliability.'
+          ],
+          stack: ['Power Quality Analysis', 'Electrical Power Systems', 'Harmonics', 'Power Factor'],
+          links: [{ label: 'View on LinkedIn ↗', url: 'https://www.linkedin.com/in/gururishi/details/projects/' }]
+        },
+        irradiance: {
+          affil: 'Associated with Narayana Engineering College',
+          title: 'Solar Irradiance Analysis for Photovoltaic Applications',
+          summary: 'Analysed solar irradiance parameters and their influence on photovoltaic energy generation, exploring the relationship between solar radiation availability and potential PV system performance.',
+          highlights: [
+            'Evaluated solar radiation availability and seasonal/diurnal irradiance profiles.',
+            'Correlated irradiance parameters directly with expected photovoltaic energy yield.',
+            'Established baseline performance metrics for solar PV sizing and deployment.'
+          ],
+          stack: ['Solar Energy', 'Solar Photovoltaic Systems', 'Irradiance Modelling', 'Renewable Systems'],
+          links: [{ label: 'View on LinkedIn ↗', url: 'https://www.linkedin.com/in/gururishi/details/projects/' }]
+        },
+        robotics: {
+          affil: 'Associated with Robomonk.ai & TechnoTran',
+          title: 'Arduino-Based Robotics and Embedded Systems',
+          summary: 'Worked on robotics and embedded systems concepts involving microcontrollers, electronic components, hardware interfacing, automation, and control logic—including multiple autonomous robotic builds.',
+          highlights: [
+            'Built autonomous robots: Clap Detection, Object Follower, Obstacle Avoidance, Line Tracking, and Z-Shape robots.',
+            'Implemented real-time sensor interfacing, motor driver actuation, and Embedded C control loops.',
+            'Applied Arduino and ESP microcontroller architectures to hands-on hardware automation.'
+          ],
+          stack: ['Arduino', 'ESP', 'Embedded C', 'Sensors & Actuators', 'Control Logic'],
+          links: [{ label: 'View on LinkedIn ↗', url: 'https://www.linkedin.com/in/gururishi/details/projects/' }]
+        }
+      };
+
+      const modal = document.getElementById('projectModal');
+      const modalClose = document.getElementById('modalClose');
+
+      function openModal(key) {
+        const p = projectData[key];
+        if (!p) return;
+        document.getElementById('modalAffil').textContent = p.affil;
+        document.getElementById('modalTitle').textContent = p.title;
+        document.getElementById('modalSummary').textContent = p.summary;
+        document.getElementById('modalList').innerHTML = p.highlights.map(function (h) { return '<li>' + h + '</li>'; }).join('');
+        document.getElementById('modalStack').innerHTML = p.stack.map(function (s) { return '<span class="chip">' + s + '</span>'; }).join('');
+        document.getElementById('modalLinks').innerHTML = p.links.map(function (l) {
+          return '<a href="' + l.url + '" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding:9px 16px;font-size:13px;">' + l.label + '</a>';
+        }).join('');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        modalClose.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      projectCards.forEach(function (card) {
+        card.addEventListener('click', function () { openModal(card.getAttribute('data-project')); });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(card.getAttribute('data-project'));
+          }
+        });
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+      /* --------------------------------------------------------------------
+         12. Earlier Internships Collapsible Drawer
+         -------------------------------------------------------------------- */
+      const earlierToggle = document.getElementById('earlierToggle');
+      const earlierDrawer = document.getElementById('earlierDrawer');
+      const earlierChevron = document.getElementById('earlierChevron');
+
+      earlierToggle.addEventListener('click', function () {
+        const open = !earlierDrawer.classList.contains('open');
+        earlierDrawer.classList.toggle('open', open);
+        earlierToggle.setAttribute('aria-expanded', String(open));
+        earlierChevron.textContent = open ? '−' : '+';
+      });
+
+      /* --------------------------------------------------------------------
+         13. Copy Email + Floating Toast Notification
+         -------------------------------------------------------------------- */
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2800);
+      }
+
+      copyEmailBtn.addEventListener('click', function () {
+        const ta = document.createElement('textarea');
+        ta.value = 'gururishiyadav@gmail.com';
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast('Email copied to clipboard');
+      });
+    })();
+  </script>
+</body>
+</html>
