@@ -133,13 +133,12 @@
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-    input { font-family: inherit; }
+    input, textarea, select { font-family: inherit; }
     :focus-visible { outline: 2px solid var(--accent-1); outline-offset: 3px; border-radius: 10px; }
     .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
     .tabular { font-variant-numeric: tabular-nums; }
     .mono { font-family: var(--font-mono); }
 
-    /* Scroll Progress Bar */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -274,7 +273,6 @@
     .icon-pill-btn:hover { color: var(--text-primary); border-color: var(--accent-1); }
     .mobile-toggle { display: none; }
 
-    /* Mobile Drawer */
     .mobile-drawer {
       position: fixed;
       top: 70px;
@@ -340,6 +338,21 @@
       transition: transform 0.2s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease;
     }
     .btn-glass:hover { border-color: var(--accent-1); background: var(--accent-soft); }
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #fb7185;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+    .btn-danger:hover { background: rgba(244, 63, 94, 0.24); }
 
     /* ==========================================================================
        SECTION 1 — EXECUTIVE HERO & RECRUITER BRIEF
@@ -507,20 +520,21 @@
     }
     .portrait-fallback.hidden { opacity: 0; pointer-events: none; }
     .fallback-monogram {
-      width: 78px;
-      height: 78px;
-      border-radius: 24px;
+      width: 82px;
+      height: 82px;
+      border-radius: 26px;
       background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
       color: #fff;
-      font-size: 25px;
+      font-size: 26px;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 12px 30px var(--accent-glow);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .fallback-note { font-size: 12px; color: #94a3b8; line-height: 1.45; }
+    .fallback-name { font-size: 13.5px; font-weight: 700; color: #f5f7fa; margin-bottom: 3px; }
+    .fallback-sub { font-size: 11.5px; color: #94a3b8; }
 
     .orbit-pill {
       position: absolute;
@@ -693,7 +707,6 @@
     }
     .proj-card.hidden-card { display: none; }
 
-    /* 16:10 Visual Showcase Banner */
     .proj-banner {
       position: relative;
       width: 100%;
@@ -726,22 +739,6 @@
       justify-content: center;
       padding: 14px;
     }
-    .file-hint-badge {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      z-index: 3;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: #94a3b8;
-      background: rgba(6, 8, 15, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 3px 8px;
-      border-radius: 6px;
-      transition: opacity 0.25s ease;
-    }
-    .proj-banner.has-photo .file-hint-badge { opacity: 0; pointer-events: none; }
-
     .proj-num-badge {
       position: absolute;
       top: 12px;
@@ -925,7 +922,6 @@
     }
     .slider-row input[type="range"] { flex: 1; accent-color: #2997ff; cursor: pointer; }
 
-    /* Lab 3: FSM + 16x2 LCD */
     .fsm-state-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1097,9 +1093,10 @@
       font-size: 13px;
       color: var(--text-muted);
     }
+    .copyright-trigger { cursor: default; user-select: none; }
 
     /* ==========================================================================
-       MODALS (CASE STUDY, LOCAL PHOTO PREVIEWER, ⌘K SPOTLIGHT) & TOAST
+       MODALS (CASE STUDY, ⌘K SPOTLIGHT, PRIVATE ADMIN LOGIN & STUDIO) & TOAST
        ========================================================================== */
     .overlay {
       position: fixed;
@@ -1172,28 +1169,6 @@
     .modal-bullets li { font-size: 13.5px; display: flex; gap: 8px; line-height: 1.5; }
     .modal-bullets li::before { content: "→"; color: var(--accent-2); font-weight: 700; }
 
-    /* Photo Previewer Checklist */
-    .photo-checklist {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .photo-slot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--bg-pill);
-      border: 1px solid var(--border-hairline);
-      font-size: 12px;
-    }
-    .photo-slot code { font-family: var(--font-mono); color: var(--accent-2); font-size: 11px; }
-    .slot-status { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); }
-    .slot-status.loaded { color: #10b981; font-weight: 700; }
-
     /* Command Palette */
     .cmd-box {
       width: 100%;
@@ -1234,6 +1209,105 @@
     .cmd-item:hover { background: var(--accent-soft); }
     .cmd-cat { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; }
 
+    /* Private Admin Floating Pill (ONLY rendered visible when logged in) */
+    .admin-float-pill {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 550;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-modal);
+      border: 1px solid rgba(var(--accent-rgb), 0.55);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .admin-float-pill.visible { display: inline-flex; }
+    .unsaved-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      display: none;
+    }
+    .unsaved-dot.show { display: inline-block; }
+
+    /* Admin Studio Styles */
+    .admin-studio-box { max-width: 980px; padding: 26px; }
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .admin-tab {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+    }
+    .admin-tab.active { background: var(--accent-1); color: #fff; border-color: var(--accent-2); }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
+    .adm-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .adm-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .adm-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .adm-field label { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; }
+    .adm-input, .adm-textarea, .adm-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-specular);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+    }
+    .adm-input:focus, .adm-textarea:focus, .adm-select:focus { border-color: var(--accent-1); }
+    .adm-dropzone {
+      border: 2px dashed rgba(var(--accent-rgb), 0.45);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      background: var(--bg-pill);
+      margin-bottom: 16px;
+    }
+    .adm-media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .adm-media-card {
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-pill);
+      display: flex;
+      flex-direction: column;
+    }
+    .adm-media-thumb { height: 112px; background: #04070e; overflow: hidden; }
+    .adm-media-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .adm-media-body { padding: 10px; display: flex; flex-direction: column; gap: 7px; font-size: 11px; }
+    .adm-progress-wrap { margin-top: 10px; display: none; text-align: left; }
+    .adm-progress-track { height: 7px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; margin-top: 5px; }
+    .adm-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-1), var(--status-green)); transition: width 0.25s ease; }
+    .adm-row-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 8px;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1258,12 +1332,11 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Scroll Reveal */
     .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out); }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 980px) {
-      .hero-inner, .projects-grid, .lab-panel.active, .creds-grid, .journey-grid, .pillars-grid, .photo-checklist { grid-template-columns: 1fr; }
+      .hero-inner, .projects-grid, .lab-panel.active, .creds-grid, .journey-grid, .pillars-grid, .adm-grid-2, .adm-grid-3, .adm-media-grid { grid-template-columns: 1fr; }
       .pedestal-col { order: -1; }
       .kpi-strip { grid-template-columns: repeat(2, 1fr); }
     }
@@ -1285,7 +1358,7 @@
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
   <!-- ======================================================================
-       FLOATING APPLE "DYNAMIC ISLAND" NAVBAR
+       FLOATING APPLE "DYNAMIC ISLAND" NAVBAR (100% RECRUITER-CLEAN)
        ====================================================================== -->
   <div class="island-wrap">
     <header class="island-nav" role="banner">
@@ -1306,9 +1379,6 @@
       </nav>
 
       <div class="island-actions">
-        <button type="button" id="openPhotoMgrBtn" class="nav-pill-btn" title="Preview your local project & portrait photos">
-          <span>Load Photos</span>
-        </button>
         <button type="button" id="cmdTrigger" class="nav-pill-btn mono" title="Spotlight Search (⌘K)">&#8984;K</button>
         <button type="button" id="themeBtn" class="icon-pill-btn" aria-label="Switch Theme" title="Cycle Theme: Obsidian / Titanium Light / Emerald Grid">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1318,7 +1388,7 @@
           </svg>
         </button>
         <button type="button" id="mobileBtn" class="icon-pill-btn mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="4" y1="8" x2="20" y2="8"></line><line x1="4" y1="16" x2="20" y2="16"></line>
           </svg>
         </button>
@@ -1348,29 +1418,27 @@
           <div class="reveal">
             <div class="avail-badge">
               <span class="live-dot" aria-hidden="true"></span>
-              <span>Available for Werkstudent &amp; Engineering Roles &middot; Cottbus / Berlin / Germany</span>
+              <span id="heroAvailText">Available for Werkstudent &amp; Engineering Roles &middot; Cottbus / Berlin / Germany</span>
             </div>
 
-            <h1 class="hero-title">Gururishi Yadav Gollapalli</h1>
+            <h1 id="heroName" class="hero-title">Gururishi Yadav Gollapalli</h1>
 
             <div class="role-row">
               <span class="role-bar" aria-hidden="true"></span>
               <span id="roleTicker" class="role-ticker">Power Systems &amp; EV Simulation</span>
             </div>
 
-            <p class="hero-summary">
-              M.Sc. Power Engineering candidate at BTU Cottbus-Senftenberg (B.Tech EEE 9.58/10 CGPA) combining MATLAB/Simulink power &amp; EV modelling, bare-metal C/AVR &amp; ESP32 embedded systems, and hands-on field robotics leadership.
-            </p>
+            <p id="heroSummary" class="hero-summary"></p>
 
             <div class="hero-ctas">
               <a href="#projects" class="btn-primary magnetic">Explore All 10 Projects &darr;</a>
-              <a href="https://gamagpt.github.io/Lunar-Landing/" target="_blank" rel="noopener noreferrer" class="btn-glass magnetic">Launch LUNARIS Live &nearr;</a>
-              <a href="https://www.linkedin.com/in/gururishi/" target="_blank" rel="noopener noreferrer" class="btn-glass">LinkedIn Profile &nearr;</a>
+              <a id="heroLunarisLink" href="https://gamagpt.github.io/Lunar-Landing/" target="_blank" rel="noopener noreferrer" class="btn-glass magnetic">Launch LUNARIS Live &nearr;</a>
+              <a id="heroLinkedinLink" href="https://www.linkedin.com/in/gururishi/" target="_blank" rel="noopener noreferrer" class="btn-glass">LinkedIn Profile &nearr;</a>
               <button type="button" id="heroCopyEmail" class="btn-glass">Copy Email</button>
             </div>
           </div>
 
-          <!-- Portrait Pedestal -->
+          <!-- Portrait Pedestal (Recruiter-Clean) -->
           <div class="pedestal-col reveal">
             <div class="pedestal-stage">
               <div class="orbital-ring orbital-outer" aria-hidden="true"></div>
@@ -1382,38 +1450,19 @@
               <div class="orbit-pill op-4"><i></i><span>NASA Space Apps &rsquo;26</span></div>
 
               <div class="portrait-squircle">
-                <img id="profilePhoto" src="images/profile.jpg" alt="Gururishi Yadav Gollapalli" />
+                <img id="profilePhoto" src="profile.jpg" alt="Gururishi Yadav Gollapalli" />
                 <div id="portraitFallback" class="portrait-fallback">
                   <div class="fallback-monogram">GYG</div>
-                  <div class="fallback-note">Place your photo at <code>images/profile.jpg</code> on GitHub, or click below to preview locally.</div>
+                  <div class="fallback-name">Gururishi Yadav Gollapalli</div>
+                  <div class="fallback-sub">M.Sc. Power Engineering</div>
                 </div>
               </div>
             </div>
-
-            <button type="button" id="quickProfileBtn" class="nav-pill-btn">Preview Local profile.jpg</button>
-            <input type="file" id="quickProfileInput" accept="image/*" hidden />
           </div>
         </div>
 
         <!-- Recruiter Quick-Scan Strip -->
-        <div class="kpi-strip reveal">
-          <div class="kpi-card">
-            <div class="kpi-num tabular">10 <span>Verified Works</span></div>
-            <div class="kpi-label">Power Systems, EV, Robotics &amp; Embedded C</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-num tabular">9.58 <span>/ 10 CGPA</span></div>
-            <div class="kpi-label">B.Tech EEE + PG EV Design &amp; Development</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-num tabular">1 yr 10 <span>mos</span></div>
-            <div class="kpi-label">CTO &amp; Founder&rsquo;s Office @ Robomonk.ai</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-num tabular">4 <span>Domains</span></div>
-            <div class="kpi-label">Power Systems, EV, Embedded C, Robotics</div>
-          </div>
-        </div>
+        <div id="kpiStrip" class="kpi-strip reveal"></div>
       </div>
     </section>
 
@@ -1428,17 +1477,10 @@
             <h2 id="projectsHeading" class="sec-title">All 10 Engineering Projects &amp; Highlights.</h2>
             <p class="sec-sub">Filter by domain, search by technology, or open any card for full technical architecture, specs, and image galleries.</p>
           </div>
-          <button type="button" id="openPhotoMgrBtn2" class="btn-glass">Preview Local Project Images</button>
         </div>
 
         <div class="controls-bar reveal">
-          <div class="filter-pills" role="tablist" aria-label="Filter projects by category">
-            <button type="button" class="filter-pill active" data-filter="all">All (10)</button>
-            <button type="button" class="filter-pill" data-filter="power-ev">Power &amp; EV (3)</button>
-            <button type="button" class="filter-pill" data-filter="robotics-iot">Robotics &amp; IoT (4)</button>
-            <button type="button" class="filter-pill" data-filter="embedded-control">Embedded &amp; Control (2)</button>
-            <button type="button" class="filter-pill" data-filter="innovation">Innovation &amp; Leadership (1)</button>
-          </div>
+          <div id="filterPills" class="filter-pills" role="tablist" aria-label="Filter projects by category"></div>
 
           <div class="search-box">
             <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1448,9 +1490,7 @@
           </div>
         </div>
 
-        <div class="projects-grid" id="projectsGrid">
-          <!-- Rendered dynamically from PROJECTS_DATA in JS for clean maintainability -->
-        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
       </div>
     </section>
 
@@ -1500,7 +1540,7 @@
                 <div class="rd-box"><div class="rd-k">Net Bus Power</div><div id="rdBus" class="rd-v tabular">+2.14 kW</div></div>
                 <div class="rd-box"><div class="rd-k">Survival Status</div><div id="rdStatus" class="rd-v" style="color:#10b981;">NOMINAL</div></div>
               </div>
-              <a href="https://gamagpt.github.io/Lunar-Landing/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;">
+              <a id="labLunarisLink" href="https://gamagpt.github.io/Lunar-Landing/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;">
                 Launch Full LUNARIS Mission Dashboard &nearr;
               </a>
             </div>
@@ -1595,42 +1635,12 @@
               Independent deep-dives on global electricity grids, grid-scale energy storage, power engineering architecture, and hands-on MATLAB engineering tutorials.
             </p>
           </div>
-          <a href="https://airpulse.substack.com/" target="_blank" rel="noopener noreferrer" class="btn-primary magnetic">
+          <a id="pubSubstackLink" href="https://airpulse.substack.com/" target="_blank" rel="noopener noreferrer" class="btn-primary magnetic">
             Read Air Engineering &nearr;
           </a>
         </div>
 
-        <div class="creds-grid reveal">
-          <div class="cred-card">
-            <div>
-              <span class="eyebrow">2026 Award</span>
-              <h3 style="font-size:16px;font-weight:700;margin-bottom:4px;">NASA Space Apps Challenge 2026</h3>
-              <p style="font-size:13px;color:var(--text-secondary);">Galactic Problem Solver — LUNARIS Lunar South Pole Solar Microgrid</p>
-            </div>
-            <a href="https://gamagpt.github.io/Lunar-Landing/" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;font-weight:600;color:var(--accent-2);">View Live Project &nearr;</a>
-          </div>
-
-          <div class="cred-card">
-            <div>
-              <span class="eyebrow">Postgraduate Certification</span>
-              <h3 style="font-size:16px;font-weight:700;margin-bottom:4px;">Skill-Lync PG Program in EV Design</h3>
-              <p style="font-size:13px;color:var(--text-secondary);">Electric Vehicle Design &amp; Development, MATLAB/Simulink &amp; Embedded C</p>
-            </div>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;">
-              <a href="https://skill-lync.com/certificate/7vw5degkny4c6tb8" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;font-weight:600;color:var(--accent-2);">Certificate &nearr;</a>
-              <a href="https://skill-lync.com/profiles/guru-rishi-2atnz" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;font-weight:600;color:var(--accent-2);">Profile &nearr;</a>
-            </div>
-          </div>
-
-          <div class="cred-card">
-            <div>
-              <span class="eyebrow">Microsoft Certified &middot; 2022</span>
-              <h3 style="font-size:16px;font-weight:700;margin-bottom:4px;">MTA: Programming Using Python</h3>
-              <p style="font-size:13px;color:var(--text-secondary);">Microsoft Technology Associate — Introduction to Programming Using Python</p>
-            </div>
-            <span class="mono" style="font-size:11.5px;color:var(--status-green);">VERIFIED CREDENTIAL</span>
-          </div>
-        </div>
+        <div id="credsGrid" class="creds-grid reveal"></div>
       </div>
     </section>
 
@@ -1647,31 +1657,9 @@
         </div>
 
         <div class="journey-grid reveal">
-          <!-- Experience -->
           <div>
             <h3 class="col-heading">Professional Experience</h3>
-            <div class="tl-list">
-              <div class="tl-card">
-                <div class="tl-role">Chief Technology Officer &amp; Founder&rsquo;s Office</div>
-                <div class="tl-org">Robomonk.ai &bull; Robotics &amp; Deep-Tech</div>
-                <div class="tl-date">Jul 2024 &ndash; Apr 2026 (1 yr 10 mos)</div>
-              </div>
-              <div class="tl-card">
-                <div class="tl-role">Founder&rsquo;s Office</div>
-                <div class="tl-org">Technotran</div>
-                <div class="tl-date">Jul 2024 &ndash; Jan 2026</div>
-              </div>
-              <div class="tl-card">
-                <div class="tl-role">Robotics Instructor (USA)</div>
-                <div class="tl-org">BrightCHAMPS &bull; Remote</div>
-                <div class="tl-date">Mar 2024 &ndash; Jul 2024</div>
-              </div>
-              <div class="tl-card">
-                <div class="tl-role">Summer Intern &mdash; Thermal / Power Generation</div>
-                <div class="tl-org">APGENCO &bull; Nelatur, Nellore</div>
-                <div class="tl-date">May 2023 &ndash; Jun 2023</div>
-              </div>
-            </div>
+            <div id="expList" class="tl-list"></div>
 
             <button type="button" id="earlierBtn" class="accordion-btn" aria-expanded="false">
               <span>+6 Additional Academic &amp; Internship Roles</span>
@@ -1686,30 +1674,12 @@
             </div>
           </div>
 
-          <!-- Education -->
           <div>
             <h3 class="col-heading">Education</h3>
-            <div class="tl-list">
-              <div class="tl-card">
-                <div class="tl-role">M.Sc. Power Engineering</div>
-                <div class="tl-org">Brandenburg University of Technology (BTU) Cottbus-Senftenberg, Germany</div>
-                <div class="tl-date">Oct 2026 &ndash; Aug 2028</div>
-              </div>
-              <div class="tl-card">
-                <div class="tl-role">Postgraduate Degree, Electric Vehicle Design &amp; Development</div>
-                <div class="tl-org">Skill-Lync</div>
-                <div class="tl-date">Jan 2023 &ndash; Jun 2025</div>
-              </div>
-              <div class="tl-card">
-                <div class="tl-role">B.Tech, Electrical &amp; Electronics Engineering</div>
-                <div class="tl-org">Narayana Engineering College, India</div>
-                <div class="tl-date">Oct 2020 &ndash; Jun 2024 &middot; CGPA: 9.58 / 10</div>
-              </div>
-            </div>
+            <div id="eduList" class="tl-list"></div>
           </div>
         </div>
 
-        <!-- 4-Pillar Technical Capabilities Grid -->
         <div id="skills" style="padding-top:20px;">
           <div class="sec-head-row reveal">
             <div>
@@ -1718,54 +1688,7 @@
             </div>
           </div>
 
-          <div class="pillars-grid reveal">
-            <div class="pillar-card">
-              <h3 class="pillar-title"><span>&#9889;</span> Power &amp; Energy Systems</h3>
-              <div class="skill-pills">
-                <span class="skill-pill">Electrical Power Systems</span>
-                <span class="skill-pill">Three-Phase Grid &amp; Power Quality</span>
-                <span class="skill-pill">PV &amp; Renewable Integration</span>
-                <span class="skill-pill">MPPT &amp; VSC / Bi-Directional Converters</span>
-                <span class="skill-pill">EV Drivetrain &amp; Drive Cycles</span>
-              </div>
-            </div>
-            <div class="pillar-card">
-              <h3 class="pillar-title"><span>&#9881;</span> Simulation &amp; Control Engineering</h3>
-              <div class="skill-pills">
-                <span class="skill-pill">MATLAB &amp; Simulink</span>
-                <span class="skill-pill">System Modelling</span>
-                <span class="skill-pill">Finite State Machines (FSM)</span>
-                <span class="skill-pill">Control Systems Design</span>
-                <span class="skill-pill">Power Electronics</span>
-              </div>
-            </div>
-            <div class="pillar-card">
-              <h3 class="pillar-title"><span>&#129302;</span> Embedded Systems &amp; Robotics</h3>
-              <div class="skill-pills">
-                <span class="skill-pill">Embedded C</span>
-                <span class="skill-pill">ATmega32 / AVR</span>
-                <span class="skill-pill">Arduino Uno</span>
-                <span class="skill-pill">ESP32</span>
-                <span class="skill-pill">PWM &amp; Interrupts</span>
-                <span class="skill-pill">L293D &amp; Motor Drivers</span>
-                <span class="skill-pill">IoT / IoRT Cloud Dashboards</span>
-                <span class="skill-pill">Sensors &amp; Actuators</span>
-              </div>
-            </div>
-            <div class="pillar-card">
-              <h3 class="pillar-title"><span>&#128187;</span> Programming &amp; Languages</h3>
-              <div class="skill-pills">
-                <span class="skill-pill">Python</span>
-                <span class="skill-pill">C</span>
-                <span class="skill-pill">HTML / JS / React</span>
-                <span class="skill-pill">Git &amp; GitHub</span>
-                <span class="skill-pill">English (Professional)</span>
-                <span class="skill-pill">Telugu (Native)</span>
-                <span class="skill-pill">German (Elementary)</span>
-                <span class="skill-pill">Hindi (Elementary)</span>
-              </div>
-            </div>
-          </div>
+          <div id="pillarsGrid" class="pillars-grid reveal"></div>
         </div>
       </div>
     </section>
@@ -1785,15 +1708,15 @@
           <div class="dock-actions">
             <button type="button" id="copyEmailBtn" class="btn-primary magnetic">Copy gururishiyadav@gmail.com</button>
             <button type="button" id="copyPhoneBtn" class="btn-glass">Copy +49 155 11561397</button>
-            <a href="https://www.linkedin.com/in/gururishi/" target="_blank" rel="noopener noreferrer" class="btn-glass">LinkedIn &nearr;</a>
-            <a href="https://airpulse.substack.com/" target="_blank" rel="noopener noreferrer" class="btn-glass">Air Engineering &nearr;</a>
-            <a href="https://skill-lync.com/profiles/guru-rishi-2atnz" target="_blank" rel="noopener noreferrer" class="btn-glass">Skill-Lync &nearr;</a>
-            <a href="https://gamagpt.github.io/Lunar-Landing/" target="_blank" rel="noopener noreferrer" class="btn-glass">LUNARIS Live &nearr;</a>
+            <a id="dockLinkedin" href="https://www.linkedin.com/in/gururishi/" target="_blank" rel="noopener noreferrer" class="btn-glass">LinkedIn &nearr;</a>
+            <a id="dockSubstack" href="https://airpulse.substack.com/" target="_blank" rel="noopener noreferrer" class="btn-glass">Air Engineering &nearr;</a>
+            <a id="dockSkillLync" href="https://skill-lync.com/profiles/guru-rishi-2atnz" target="_blank" rel="noopener noreferrer" class="btn-glass">Skill-Lync &nearr;</a>
+            <a id="dockLunaris" href="https://gamagpt.github.io/Lunar-Landing/" target="_blank" rel="noopener noreferrer" class="btn-glass">LUNARIS Live &nearr;</a>
           </div>
         </div>
 
         <footer class="site-footer">
-          <span>&copy; 2026 Gururishi Yadav Gollapalli</span>
+          <span id="copyrightTrigger" class="copyright-trigger">&copy; 2026 Gururishi Yadav Gollapalli</span>
           <span class="mono" style="font-size:11.5px;">Press &#8984;K for Spotlight Search</span>
           <a href="#overview" style="color:var(--accent-2);font-weight:600;">Back to Top &uarr;</a>
         </footer>
@@ -1820,25 +1743,6 @@
   </div>
 
   <!-- ======================================================================
-       LOCAL PHOTO PREVIEWER MODAL (GITHUB `images/` CHECKLIST)
-       ====================================================================== -->
-  <div id="photoModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
-    <div class="modal-box">
-      <button type="button" id="pmClose" class="modal-x" aria-label="Close photo previewer">&times;</button>
-      <span class="eyebrow">GitHub Pages Asset Helper</span>
-      <h3 id="pmTitle" style="font-size:1.4rem;font-weight:800;margin-bottom:8px;">Preview Your Local Photos Instantly</h3>
-      <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.55;">
-        Select multiple images from your Mac right now to preview them live on this page. When deploying to GitHub Pages, place them inside an <code>images/</code> folder using these exact filenames:
-      </p>
-      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
-        <button type="button" id="bulkPhotoBtn" class="btn-primary">Select Multiple Local Images</button>
-        <input type="file" id="bulkPhotoInput" accept="image/*" multiple hidden />
-      </div>
-      <div id="photoChecklist" class="photo-checklist"></div>
-    </div>
-  </div>
-
-  <!-- ======================================================================
        SPOTLIGHT COMMAND PALETTE (⌘K)
        ====================================================================== -->
   <div id="cmdOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="Spotlight Search" aria-hidden="true">
@@ -1849,6 +1753,207 @@
         <button type="button" id="cmdClose" class="mono" style="font-size:11px;color:var(--text-muted);">ESC</button>
       </div>
       <div id="cmdList" class="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       PRIVATE ADMIN FLOATING PILL (ONLY VISIBLE WHEN LOGGED IN)
+       ====================================================================== -->
+  <div id="adminFloatPill" class="admin-float-pill">
+    <span id="unsavedDot" class="unsaved-dot" title="Unsaved changes"></span>
+    <button type="button" id="openAdminStudioBtn" style="color:var(--accent-2);font-weight:700;">Admin Studio</button>
+    <button type="button" id="quickLogoutBtn" style="color:var(--text-muted);font-size:11px;padding-left:6px;border-left:1px solid var(--border-hairline);">Logout</button>
+  </div>
+
+  <!-- ======================================================================
+       HIDDEN PRIVATE ADMIN LOGIN GATE MODAL
+       ====================================================================== -->
+  <div id="adminLoginModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="alTitle" aria-hidden="true">
+    <div class="modal-box" style="max-width:520px;">
+      <button type="button" id="alClose" class="modal-x" aria-label="Close login">&times;</button>
+      <span class="eyebrow">Private Owner Access</span>
+      <h3 id="alTitle" style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">GitHub Admin Login</h3>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;">
+        Authenticate with a GitHub Fine-Grained Personal Access Token to manage images and publish live edits to <code>gururishi369-ai/portfolio</code>.
+      </p>
+
+      <div class="adm-grid-3">
+        <div class="adm-field"><label>Owner</label><input id="alOwner" class="adm-input mono" /></div>
+        <div class="adm-field"><label>Repo</label><input id="alRepo" class="adm-input mono" /></div>
+        <div class="adm-field"><label>Branch</label><input id="alBranch" class="adm-input mono" /></div>
+      </div>
+
+      <div class="adm-field">
+        <label>GitHub Fine-Grained PAT</label>
+        <input id="alPat" type="password" class="adm-input mono" placeholder="github_pat_..." />
+      </div>
+
+      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;cursor:pointer;">
+        <input id="alRemember" type="checkbox" checked />
+        <span>Remember token on this browser</span>
+      </label>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <button type="button" id="alSubmitBtn" class="btn-primary" style="flex:1;">Verify &amp; Log In</button>
+        <button type="button" id="alOfflineBtn" class="btn-glass">Preview Admin Offline</button>
+      </div>
+
+      <button type="button" id="alGuideToggle" style="font-size:12px;color:var(--accent-2);font-family:var(--font-mono);">How to get a 30-second GitHub Token &#9662;</button>
+      <div id="alGuideBox" style="display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--bg-pill);border:1px solid var(--border-hairline);font-size:12px;color:var(--text-secondary);line-height:1.55;">
+        <ol style="padding-left:16px;margin-bottom:10px;">
+          <li>Open GitHub Fine-Grained Token settings.</li>
+          <li>Under <b>Repository access</b>, select <code>gururishi369-ai/portfolio</code>.</li>
+          <li>Under <b>Repository permissions</b>, set <b>Contents &rarr; Read and write</b>.</li>
+          <li>Generate token, copy it, and paste above.</li>
+        </ol>
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="btn-sm-primary">Open GitHub Token Settings &nearr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       HIDDEN PRIVATE ADMIN STUDIO MODAL (4 TABS)
+       ====================================================================== -->
+  <div id="adminStudioModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="asTitle" aria-hidden="true">
+    <div class="modal-box admin-studio-box">
+      <button type="button" id="asClose" class="modal-x" aria-label="Close Admin Studio">&times;</button>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding-right:36px;">
+        <h3 id="asTitle" style="font-size:1.35rem;font-weight:800;">GitHub Admin Studio</h3>
+        <span id="asStatusPill" class="chip" style="color:#10b981;border-color:rgba(16,185,129,0.4);">Connected</span>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab active" data-atab="tab-media">1. Media Library</button>
+        <button type="button" class="admin-tab" data-atab="tab-projects">2. Projects Manager</button>
+        <button type="button" class="admin-tab" data-atab="tab-profile">3. Profile, Exp &amp; Skills</button>
+        <button type="button" class="admin-tab" data-atab="tab-publish">4. Publish &amp; Backup</button>
+      </div>
+
+      <!-- TAB 1: MEDIA LIBRARY -->
+      <div id="tab-media" class="admin-panel active">
+        <div id="admDropzone" class="adm-dropzone">
+          <div style="font-size:14px;font-weight:700;margin-bottom:4px;">Upload Images Once to GitHub</div>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">Drag &amp; drop or choose files. Uploads serially (one-by-one) to prevent GitHub 409 conflicts.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;">
+            <select id="admUploadDest" class="adm-select" style="width:auto;min-width:190px;">
+              <option value="images">Save to images/&lt;filename&gt;</option>
+              <option value="portrait">Save as root profile.jpg</option>
+            </select>
+            <input type="file" id="admFileInput" accept="image/*" multiple class="adm-input" style="max-width:260px;" />
+            <button type="button" id="admUploadBtn" class="btn-sm-primary">Upload to GitHub</button>
+            <button type="button" id="admRefreshMediaBtn" class="btn-sm-glass">&#8635; Refresh</button>
+          </div>
+          <div id="admProgressWrap" class="adm-progress-wrap">
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;">
+              <span id="admProgressText">Uploading...</span>
+              <span id="admProgressPct">0%</span>
+            </div>
+            <div class="adm-progress-track"><div id="admProgressFill" class="adm-progress-fill"></div></div>
+          </div>
+        </div>
+        <div id="admMediaGrid" class="adm-media-grid"></div>
+      </div>
+
+      <!-- TAB 2: PROJECTS MANAGER -->
+      <div id="tab-projects" class="admin-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <span class="mono" style="font-size:12px;color:var(--text-secondary);">Manage Projects (<span id="admProjCount">10</span>)</span>
+          <button type="button" id="admNewProjBtn" class="btn-sm-primary">+ Add New Project</button>
+        </div>
+
+        <div id="admProjEditor" class="adm-row-card" style="display:none;border-color:var(--accent-1);margin-bottom:14px;">
+          <input type="hidden" id="peIdx" />
+          <div class="adm-grid-2">
+            <div class="adm-field"><label>Number</label><input id="peNum" class="adm-input mono" placeholder="01" /></div>
+            <div class="adm-field">
+              <label>Category</label>
+              <select id="peCat" class="adm-select">
+                <option value="power-ev">Power &amp; EV</option>
+                <option value="robotics-iot">Robotics &amp; IoT</option>
+                <option value="embedded-control">Embedded &amp; Control</option>
+                <option value="innovation">Innovation &amp; Leadership</option>
+              </select>
+            </div>
+          </div>
+          <div class="adm-field"><label>Project Title</label><input id="peTitle" class="adm-input" /></div>
+          <div class="adm-field"><label>Affiliation / Subtitle</label><input id="peAffil" class="adm-input" /></div>
+          <div class="adm-field"><label>Summary</label><textarea id="peSummary" rows="2" class="adm-textarea"></textarea></div>
+          <div class="adm-field"><label>Bullet Points (one per line)</label><textarea id="peBullets" rows="3" class="adm-textarea mono"></textarea></div>
+          <div class="adm-grid-2">
+            <div class="adm-field"><label>Tech Tags (comma-separated)</label><input id="peTags" class="adm-input" /></div>
+            <div class="adm-field"><label>Cover &amp; Gallery Images (comma-separated paths)</label><input id="peImages" class="adm-input mono" placeholder="images/ev-matlab.jpg, images/ev-cover.png" /></div>
+          </div>
+          <div class="adm-grid-2">
+            <div class="adm-field"><label>Live URL (optional)</label><input id="peUrl" class="adm-input mono" /></div>
+            <div class="adm-field"><label>Live Button Label</label><input id="peUrlLabel" class="adm-input" placeholder="Launch Live ↗" /></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+            <button type="button" id="peSaveBtn" class="btn-sm-primary">Save Project to Draft</button>
+            <button type="button" id="peCancelBtn" class="btn-sm-glass">Cancel</button>
+          </div>
+        </div>
+
+        <div id="admProjList"></div>
+      </div>
+
+      <!-- TAB 3: PROFILE, EXPERIENCE & SKILLS -->
+      <div id="tab-profile" class="admin-panel">
+        <div class="adm-grid-2">
+          <div class="adm-field"><label>Full Name</label><input id="apName" class="adm-input" /></div>
+          <div class="adm-field"><label>Portrait Path</label><input id="apPortrait" class="adm-input mono" /></div>
+        </div>
+        <div class="adm-field"><label>Availability Badge</label><input id="apAvail" class="adm-input" /></div>
+        <div class="adm-field"><label>Rotating Role Headlines (one per line)</label><textarea id="apRoles" rows="3" class="adm-textarea"></textarea></div>
+        <div class="adm-field"><label>Hero Bio Summary</label><textarea id="apSummary" rows="2" class="adm-textarea"></textarea></div>
+        <div class="adm-grid-2">
+          <div class="adm-field"><label>Email</label><input id="apEmail" class="adm-input mono" /></div>
+          <div class="adm-field"><label>Phone</label><input id="apPhone" class="adm-input mono" /></div>
+          <div class="adm-field"><label>LinkedIn URL</label><input id="apLinkedin" class="adm-input mono" /></div>
+          <div class="adm-field"><label>Air Engineering Substack URL</label><input id="apSubstack" class="adm-input mono" /></div>
+          <div class="adm-field"><label>LUNARIS Live URL</label><input id="apLunaris" class="adm-input mono" /></div>
+          <div class="adm-field"><label>Skill-Lync Profile URL</label><input id="apSkillLync" class="adm-input mono" /></div>
+        </div>
+
+        <div style="margin:14px 0 8px;font-family:var(--font-mono);font-size:11px;color:var(--accent-2);">KPI STRIP (4 METRICS)</div>
+        <div id="apKpis" class="adm-grid-2"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px;">
+          <span class="mono" style="font-size:11px;color:var(--accent-2);">EXPERIENCE</span>
+          <button type="button" id="apAddExpBtn" class="btn-sm-glass">+ Add Experience</button>
+        </div>
+        <div id="apExpList"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px;">
+          <span class="mono" style="font-size:11px;color:var(--accent-2);">EDUCATION</span>
+          <button type="button" id="apAddEduBtn" class="btn-sm-glass">+ Add Education</button>
+        </div>
+        <div id="apEduList"></div>
+
+        <div style="margin:16px 0 8px;font-family:var(--font-mono);font-size:11px;color:var(--accent-2);">4 TECHNICAL STACK PILLARS (comma-separated)</div>
+        <div id="apSkillsList"></div>
+      </div>
+
+      <!-- TAB 4: PUBLISH & BACKUP -->
+      <div id="tab-publish" class="admin-panel">
+        <div class="adm-row-card" style="padding:20px;">
+          <h4 style="font-size:15px;font-weight:700;margin-bottom:6px;">Publish Live to GitHub</h4>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;">
+            Commits your updated <code>portfolio-data.json</code> directly to <code id="pubRepoLabel">gururishi369-ai/portfolio (main)</code>. All recruiters visiting your live site will immediately see the latest content and images.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" id="pubLiveBtn" class="btn-primary">Publish Live to GitHub (portfolio-data.json)</button>
+            <button type="button" id="pubDownloadBtn" class="btn-glass">Download JSON Backup</button>
+            <button type="button" id="pubImportBtn" class="btn-glass">Import JSON</button>
+            <input type="file" id="pubImportInput" accept="application/json" hidden />
+          </div>
+          <div id="pubResultBox" style="margin-top:12px;font-family:var(--font-mono);font-size:11.5px;color:#10b981;"></div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+          <button type="button" id="pubResetBtn" class="btn-danger">Reset to Built-In Defaults</button>
+          <button type="button" id="pubLogoutBtn" class="btn-danger">Log Out &amp; Clear Token</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1863,218 +1968,334 @@
       'use strict';
 
       /* ======================================================================
-         1. ALL 10 VERIFIED PROJECTS DATA
+         1. GITHUB REPOSITORY CONFIGURATION & HELPERS
          ====================================================================== */
-      const PROJECTS = [
-        {
-          id: 'lunaris',
-          num: '01',
-          cat: 'power-ev',
-          catLabel: 'Power & EV',
-          affil: 'NASA Space Apps Challenge 2026 · Galactic Problem Solver',
-          title: 'LUNARIS — Lunar South Pole Solar-Power & Microgrid Mission Control',
-          summary: 'Full-stack lunar South Pole solar-power & battery microgrid dashboard integrating NASA JPL Horizons DE440 ephemeris, LRO LOLA topography, and MATLAB/Simulink verification.',
-          images: ['images/lunaris.jpg'],
-          tags: ['NASA JPL DE440', 'LRO LOLA', 'MATLAB/Simulink', 'Python', 'Microgrid'],
-          liveUrl: 'https://gamagpt.github.io/Lunar-Landing/',
-          liveLabel: 'Launch LUNARIS Live ↗',
-          bullets: [
-            'Computes high-resolution Lunar South Pole solar irradiance windows combining NASA JPL Horizons DE440 ephemeris with LRO LOLA elevation horizon masking.',
-            'Models solar-battery microgrid DC bus regulation and Li-ion State of Charge across extreme lunar night survival cycles.',
-            'Built end-to-end Python data pipelines, MATLAB/Simulink verification, and an interactive mission-control web dashboard.'
-          ],
-          svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><circle cx="90" cy="90" r="46" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="90" cy="90" r="24" fill="rgba(41,151,255,0.22)" stroke="#2997ff" stroke-width="2"/><circle cx="132" cy="70" r="5" fill="#fbbf24"/><path d="M165 130 Q200 50 240 95 T305 60" stroke="#10b981" stroke-width="2.5"/><text x="165" y="42" fill="#38bdf8" font-family="monospace" font-size="10">SHACKLETON RIM · 89.54°S</text><text x="165" y="152" fill="#94a3b8" font-family="monospace" font-size="10">SOLAR FLUX + BATTERY SoC</text></svg>'
-        },
-        {
-          id: 'ev-sim',
-          num: '02',
-          cat: 'power-ev',
-          catLabel: 'Power & EV',
-          affil: 'MATLAB/Simulink · Tata Nexon EV Benchmark · Real & AI Generative Analysis',
-          title: 'Modelling & Simulation of EV Performance Using Real-World Drive Cycles',
-          summary: 'Longitudinal EV powertrain simulation modelled on Tata Nexon EV specs (PMSM 106.4 kW, 215 Nm, 40.5 kWh Li-ion) with 1800s drive-cycle & AI generative analysis.',
-          images: ['images/ev-matlab.jpg', 'images/ev-cover.png'],
-          tags: ['MATLAB/Simulink', 'Tata Nexon EV', 'PMSM 106.4 kW', 'Drive Cycles', 'SoC Telemetry'],
-          bullets: [
-            'Benchmarked on Tata Nexon EV specs: Permanent Magnet Synchronous AC Motor (LR 106.4 kW / MR 95 kW, 215 Nm), 40.5 kWh & 30 kWh liquid-cooled IP67 Li-ion packs, 0–100 km/h in 8.9s.',
-            'Built full Simulink architecture integrating 1800-second Drive Cycle Source, Longitudinal Driver, PWM & H-Bridge controller, motor dynamics, tires, and real-time SoC telemetry.',
-            'Evaluated vehicle speed tracking, regenerative braking, and energy consumption using real-world and AI-generated drive cycles.'
-          ],
-          svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><rect x="20" y="55" width="66" height="44" rx="8" stroke="#38bdf8" fill="rgba(56,189,248,0.1)"/><text x="53" y="81" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="9">DRIVE CYC</text><line x1="86" y1="77" x2="118" y2="77" stroke="#94a3b8" stroke-width="2"/><rect x="118" y="55" width="76" height="44" rx="8" stroke="#2997ff" fill="rgba(41,151,255,0.14)"/><text x="156" y="81" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">PWM+PMSM</text><line x1="194" y1="77" x2="226" y2="77" stroke="#94a3b8" stroke-width="2"/><rect x="226" y="55" width="72" height="44" rx="8" stroke="#10b981" fill="rgba(16,185,129,0.12)"/><text x="262" y="81" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="9">40.5 kWh</text><text x="20" y="138" fill="#94a3b8" font-family="monospace" font-size="10">TATA NEXON EV · 215 Nm · 0-100 IN 8.9s</text></svg>'
-        },
-        {
-          id: 'pv-ev-pq',
-          num: '03',
-          cat: 'power-ev',
-          catLabel: 'Power & EV',
-          affil: 'Narayana Engineering College · B.Tech Capstone (EEE)',
-          title: 'Power Quality Improvement in a PV-Based EV Charging Station Interfaced with Three-Phase Grid',
-          summary: 'Three-phase grid-tied Solar PV EV charger with Static Transfer Switch (STS), 6-switch VSC + MPPT active filtering, and Bi-Directional DC-DC converter.',
-          images: ['images/pv-ev-circuit.png', 'images/pv-ev-title.jpg'],
-          tags: ['3-Phase Grid', 'VSC + MPPT', 'STS', 'Bi-Directional DC-DC', 'THD Mitigation'],
-          bullets: [
-            'Architected a 3-phase grid-interfaced Solar PV EV charging station with Static Transfer Switch (STS) for seamless grid-connected and islanded operation.',
-            'Implemented a 6-switch Voltage Source Converter (VSC) with MPPT and active power filtering to mitigate grid current harmonics (THD) and maintain unity power factor.',
-            'Integrated a Bi-Directional DC-DC converter (Lev, Cev) to stabilize DC-link voltage and regulate EV battery charging. Guided by Mr. A. Prasad Reddy, M.Tech (Dept. of EEE).'
-          ],
-          svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><path d="M18 90 Q48 35 78 90 T138 90 T198 90 T258 90 T302 90" stroke="#2997ff" stroke-width="2.2"/><path d="M18 90 Q48 145 78 90 T138 90 T198 90 T258 90 T302 90" stroke="#38bdf8" stroke-width="1.6" opacity="0.65"/><text x="18" y="34" fill="#34d399" font-family="monospace" font-size="10">3-PHASE VSC + MPPT · UNITY PF</text><text x="18" y="156" fill="#94a3b8" font-family="monospace" font-size="10">STS + BI-DIRECTIONAL EV CONVERTER</text></svg>'
-        },
-        {
-          id: 'river-robot',
-          num: '04',
-          cat: 'robotics-iot',
-          catLabel: 'Robotics & IoT',
-          affil: 'Spectrum 2025 · Robomonk · Environmental Robotics',
-          title: 'Cloud-Based IoRT River Cleaning Robot',
-          summary: 'Solar-powered dual-pontoon autonomous/remote aquatic waste-collection catamaran using Internet of Robotic Things (IoRT) cloud telemetry and conveyor collection.',
-          images: ['images/river-robot.jpg'],
-          tags: ['Robotics', 'IoRT', 'Cloud Computing', 'Solar Power', 'Water Quality'],
-          bullets: [
-            'Developed for Spectrum 2025 combining solar-powered dual-pontoon catamaran buoyancy, dual paddle-wheel propulsion, and an inclined debris conveyor belt.',
-            'Integrates Internet of Robotic Things (IoRT) cloud communication for remote monitoring, GPS location tracking, and bin-full alerts.',
-            'Includes onboard water quality measurement, harmful gas detection, and obstacle avoidance for scalable waterway remediation.'
-          ],
-          svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><rect x="65" y="42" width="190" height="84" rx="14" stroke="#38bdf8" fill="rgba(56,189,248,0.08)"/><rect x="112" y="26" width="96" height="32" rx="4" stroke="#fbbf24" fill="rgba(251,191,36,0.16)"/><text x="160" y="46" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="9">SOLAR PV</text><line x1="125" y1="70" x2="195" y2="112" stroke="#10b981" stroke-width="3"/><text x="160" y="152" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">IoRT CONVEYOR CATAMARAN · SPECTRUM 2025</text></svg>'
-        },
-        {
-          id: 'bomb-robot',
-          num: '05',
-          cat: 'robotics-iot',
-          catLabel: 'Robotics & IoT',
-          affil: 'Safety-Critical Robotics · Manipulator Rover',
-          title: 'Bomb Defusal Robot — Remote-Controlled Safety Robotics',
-          summary: 'All-terrain 4WD remote-controlled EOD rover with multi-DOF articulated robotic manipulator arm, precision servo gripper, and wireless stand-off control.',
-          images: ['images/bomb-robot.jpg'],
-          tags: ['Robotics', 'Embedded Systems', 'Wireless Control', 'Manipulator Arm', 'Safety'],
-          bullets: [
-            'Engineered a 4-wheel all-terrain chassis powered by dual lithium-ion battery packs for stable traversal over sand and rough terrain.',
-            'Equipped with a multi-DOF articulated robotic arm and precision servo gripper for hazardous-object inspection and handling.',
-            'Wireless operator control allows safe stand-off operation during safety-critical EOD scenarios.'
-          ],
-          svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><rect x="85" y="96" width="150" height="36" rx="8" stroke="#2997ff" fill="rgba(41,151,255,0.14)"/><circle cx="110" cy="136" r="14" stroke="#94a3b8" stroke-width="3"/><circle cx="210" cy="136" r="14" stroke="#94a3b8" stroke-width="3"/><path d="M160 96 L140 54 L192 34" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><text x="160" y="166" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">4WD EOD ROVER · MULTI-DOF MANIPULATOR</text></svg>'
-        },
-        {
-          id: 'agri-robot',
-          num: '06',
-          cat: 'robotics-iot',
-          catLabel: 'Robotics & IoT',
-          affil: 'Smart Agriculture · Multi-Modal Field Rover',
-          title: 'Barath Agri Robot — Multi-Purpose Smart Agricultural Robotics',
-          summary: '6-wheel agricultural automation rover supporting automated pesticide spraying, vertical-actuator seed sowing, weed detection, and crop monitoring.',
-          images: ['images/agri-robot.png'],
-          tags: ['Smart Agriculture', 'Robotics', 'Sensor Integration', 'Automation', '6WD Rover'],
-          bullets: [
-            'Designed a multi-purpose 6-wheel field rover to modernize farming through integrated autonomous and assisted operations.',
-            'Supports automated pesticide spraying (modular liquid tank), precision vertical-actuator seed sowing, and weed detection/removal.',
-            'Incorporates ultrasonic obstacle navigation and crop health monitoring sensors.'
-          ],
-          svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><rect x="76" y="54" width="168" height="58" rx="10" stroke="#10b981" fill="rgba(16,185,129,0.12)"/><circle cx="96" cy="126" r="12" stroke="#34d399" stroke-width="2.5"/><circle cx="160" cy="126" r="12" stroke="#34d399" stroke-width="2.5"/><circle cx="224" cy="126" r="12" stroke="#34d399" stroke-width="2.5"/><text x="160" y="87" text-anchor="middle" fill="#a7f3d0" font-family="monospace" font-size="10">SPRAY · SOW · WEED · MONITOR</text><text x="160" y="160" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">BARATH AGRI ROBOT · 6WD PLATFORM</text></svg>'
-        },
-        {
-          id: 'submarine-robot',
-          num: '07',
-          cat: 'robotics-iot',
-          catLabel: 'Robotics & IoT',
-          affil: 'Dual-Microcontroller ROV · ESP32 + Arduino Uno',
-          title: 'IoT-Enabled Underwater Submarine Robot (Water Quality Monitoring)',
-          summary: 'Waterproof twin-hull underwater ROV for pH water-quality monitoring using decoupled ESP32 Wi-Fi IoT telemetry and Arduino Uno propulsion control.',
-          images: ['images/submarine-robot.jpg'],
-          tags: ['ESP32', 'Arduino Uno', 'pH Sensor', 'IoT Dashboard', 'Underwater ROV'],
-          bullets: [
-            'Implemented a decoupled dual-microcontroller architecture: ESP32 manages Wi-Fi networking and live IoT dashboard telemetry, while Arduino Uno controls motor drivers and underwater thrust propulsion.',
-            'Integrates a waterproof pH sensor to classify acidic, neutral, and alkaline water conditions in real time.',
-            'Built with a sealed twin-hull PVC frame for submerged stability and remote dashboard visualization.'
-          ],
-          svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><rect x="52" y="56" width="216" height="44" rx="22" stroke="#38bdf8" fill="rgba(56,189,248,0.12)"/><text x="160" y="82" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="10">ESP32 (Wi-Fi) + ARDUINO (THRUST)</text><text x="160" y="138" text-anchor="middle" fill="#10b981" font-family="monospace" font-size="11">LIVE pH: 7.12 (NEUTRAL)</text></svg>'
-        },
-        {
-          id: 'landing-gear',
-          num: '08',
-          cat: 'embedded-control',
-          catLabel: 'Embedded & Control',
-          affil: 'Skill-Lync Verified Project · Aerospace Control in C',
-          title: 'Aircraft Landing Gear Retraction & Extension Control System (FSM)',
-          summary: 'Deterministic 6-state Finite State Machine in Embedded C governing aircraft landing gear retraction/extension with squat switch, limit switch, and hydraulic valve interlocks.',
-          images: ['images/landing-gear.jpg'],
-          tags: ['Embedded C', '6-State FSM', 'Aerospace Control', 'Safety Interlocks'],
-          liveUrl: 'https://skill-lync.com/student-projects/project-2-implement-the-code-for-controlling-the-retraction-and-extension-of-airplane-s-landing-gear-808',
-          liveLabel: 'Skill-Lync Project ↗',
-          bullets: [
-            'Implemented a 6-state Finite State Machine in Embedded C: Gear Down, Checking Before Takeoff, Raising Gear, Gear Up, Check Before Landing, and Lowering Gear.',
-            'Integrates pilot lever edge triggers, nose-gear squat switch, limit switch, directional hydraulic valve actuation, and cockpit lights (Green/Red/Off).',
-            'Verifies deterministic fail-safe transitions and hydraulic fault handling.'
-          ],
-          svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><rect x="18" y="66" width="80" height="36" rx="8" stroke="#10b981" fill="rgba(16,185,129,0.15)"/><text x="58" y="88" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="9">GEAR DOWN</text><line x1="98" y1="84" x2="120" y2="84" stroke="#94a3b8" stroke-width="2"/><rect x="120" y="66" width="80" height="36" rx="8" stroke="#38bdf8" fill="rgba(56,189,248,0.15)"/><text x="160" y="88" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="9">RAISING</text><line x1="200" y1="84" x2="222" y2="84" stroke="#94a3b8" stroke-width="2"/><rect x="222" y="66" width="80" height="36" rx="8" stroke="#6366f1" fill="rgba(99,102,241,0.15)"/><text x="262" y="88" text-anchor="middle" fill="#a5b4fc" font-family="monospace" font-size="9">GEAR UP</text><text x="160" y="138" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">6-STATE AEROSPACE FSM · EMBEDDED C</text></svg>'
-        },
-        {
-          id: 'dc-motor-pwm',
-          num: '09',
-          cat: 'embedded-control',
-          catLabel: 'Embedded & Control',
-          affil: 'Skill-Lync Verified Project · Bare-Metal AVR (ATmega32)',
-          title: 'DC Motor PWM Speed & Direction Control with Live LCD Monitoring',
-          summary: 'Bare-metal ATmega32 (16 MHz) Embedded C firmware driving an L293D H-bridge via Timer0 PWM and external interrupt INT0 with live 16×2 HD44780 LCD readout.',
-          images: ['images/dc-motor-pwm.jpg'],
-          tags: ['ATmega32 (AVR)', 'Embedded C', 'Timer0 PWM', 'INT0 Interrupt', 'L293D & 16x2 LCD'],
-          liveUrl: 'https://skill-lync.com/student-projects/project-1-controlling-a-dc-motor-using-pwm-and-monitoring-its-running-status-553',
-          liveLabel: 'Skill-Lync Project ↗',
-          bullets: [
-            'Developed bare-metal Embedded C firmware on ATmega32 (16 MHz) interfacing with an L293D bidirectional H-bridge motor driver and 16×2 HD44780 LCD.',
-            'Hardware push-buttons control Power ON/OFF (Port C3), Rotation Direction CW/CCW (Port D1), and external interrupt INT0 (Port D2) adjusting Timer0 PWM duty cycle (TCCR0/OCR0).',
-            'Continuously updates real-time motor running status and direction on the 16×2 character LCD.'
-          ],
-          svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><path d="M24 112 L24 62 L72 62 L72 112 L108 112 L108 62 L156 62 L156 112 L192 112 L192 62 L240 62 L240 112 L296 112" stroke="#38bdf8" stroke-width="2.5"/><text x="24" y="42" fill="#10b981" font-family="monospace" font-size="10">ATMEGA32 TIMER0 PWM · OCR0 DUTY</text><text x="24" y="146" fill="#94a3b8" font-family="monospace" font-size="10">L293D H-BRIDGE + 16x2 HD44780 LCD</text></svg>'
-        },
-        {
-          id: 'rtih',
-          num: '10',
-          cat: 'innovation',
-          catLabel: 'Innovation & Leadership',
-          affil: 'Andhra Pradesh Flagship Innovation Hub · Startup & Entrepreneurship',
-          title: 'Ratan Tata Innovation Hub (RTIH) — Member & Deep-Tech Ecosystem Participant',
-          summary: 'Active member of Andhra Pradesh’s flagship Hub-and-Spoke startup acceleration and deep-tech innovation network spanning AI, clean energy, agri-tech, and hardware.',
-          images: ['images/rtih.jpg'],
-          tags: ['Deep-Tech Innovation', 'Startup Ecosystem', 'Hardware Prototyping', 'Leadership'],
-          liveUrl: 'https://lnkd.in/p/dP6ic_4b',
-          liveLabel: 'View LinkedIn Post ↗',
-          bullets: [
-            'Active member and participant in the Ratan Tata Innovation Hub (RTIH), Andhra Pradesh’s flagship deep-tech and entrepreneurship hub-and-spoke ecosystem.',
-            'Engaged in startup acceleration, prototype validation, and product-to-market strategy across AI, clean energy, and agri-tech hardware.',
-            'Complements executive technical leadership experience as CTO & Founder’s Office at Robomonk.ai.'
-          ],
-          svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><circle cx="160" cy="84" r="32" stroke="#2997ff" stroke-width="2" fill="rgba(41,151,255,0.16)"/><circle cx="76" cy="54" r="14" stroke="#38bdf8" stroke-width="1.5"/><circle cx="244" cy="54" r="14" stroke="#38bdf8" stroke-width="1.5"/><circle cx="76" cy="116" r="14" stroke="#10b981" stroke-width="1.5"/><circle cx="244" cy="116" r="14" stroke="#10b981" stroke-width="1.5"/><line x1="90" y1="60" x2="130" y2="74" stroke="#94a3b8"/><line x1="230" y1="60" x2="190" y2="74" stroke="#94a3b8"/><line x1="90" y1="110" x2="130" y2="94" stroke="#94a3b8"/><line x1="230" y1="110" x2="190" y2="94" stroke="#94a3b8"/><text x="160" y="88" text-anchor="middle" fill="#fff" font-family="monospace" font-size="11" font-weight="700">RTIH</text><text x="160" y="154" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">RATAN TATA INNOVATION HUB NETWORK</text></svg>'
+      const GH_CFG_KEY = 'gyg_gh_cfg_v1';
+      const GH_PAT_KEY = 'gyg_gh_pat_v1';
+      const DEFAULT_GH = { owner: 'gururishi369-ai', repo: 'portfolio', branch: 'main', dataFile: 'portfolio-data.json' };
+      let ghCfg = Object.assign({}, DEFAULT_GH, JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}'));
+      let sessionPat = localStorage.getItem(GH_PAT_KEY) || '';
+      let adminLoggedIn = false;
+      let adminOfflineMode = false;
+      let hasUnsavedChanges = false;
+      let repoMediaList = [];
+      let pendingDeletePath = null;
+
+      function rawBase() {
+        return 'https://raw.githubusercontent.com/' + ghCfg.owner + '/' + ghCfg.repo + '/' + ghCfg.branch;
+      }
+      function apiBase() {
+        return 'https://api.github.com/repos/' + ghCfg.owner + '/' + ghCfg.repo;
+      }
+      function utf8ToBase64(str) {
+        return btoa(unescape(encodeURIComponent(str)));
+      }
+      function bufferToBase64(buf) {
+        const bytes = new Uint8Array(buf);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
         }
-      ];
-
-      /* Map of locally previewed images (filename -> objectURL) */
-      const localImageMap = {};
-
-      function getImgSrc(path) {
-        const fname = path.split('/').pop().toLowerCase();
-        return localImageMap[fname] || path;
+        return btoa(bin);
+      }
+      function resolveImgPair(path) {
+        if (!path) return { primary: '', fallback: '' };
+        if (/^(https?:|data:|blob:)/i.test(path)) return { primary: path, fallback: '' };
+        const clean = path.replace(/^\/+/, '');
+        return { primary: clean, fallback: rawBase() + '/' + encodeURI(clean) };
       }
 
       /* ======================================================================
-         2. RENDER ALL 10 PROJECT CARDS
+         2. BUILT-IN DEFAULT PORTFOLIO DATA (ALL 10 VERIFIED PROJECTS)
          ====================================================================== */
-      const projectsGrid = document.getElementById('projectsGrid');
+      const DEFAULT_DATA = {
+        profile: {
+          name: 'Gururishi Yadav Gollapalli',
+          avail: 'Available for Werkstudent & Engineering Roles · Cottbus / Berlin / Germany',
+          roles: ['Power Systems & EV Simulation', 'Embedded Control & Robotics', 'Aerospace & Microgrid Engineering'],
+          summary: 'M.Sc. Power Engineering candidate at BTU Cottbus-Senftenberg (B.Tech EEE 9.58/10 CGPA) combining MATLAB/Simulink power & EV modelling, bare-metal C/AVR & ESP32 embedded systems, and hands-on field robotics leadership.',
+          portrait: 'profile.jpg',
+          email: 'gururishiyadav@gmail.com',
+          phone: '+4915511561397',
+          phoneDisplay: '+49 155 11561397',
+          linkedin: 'https://www.linkedin.com/in/gururishi/',
+          substack: 'https://airpulse.substack.com/',
+          lunaris: 'https://gamagpt.github.io/Lunar-Landing/',
+          skillLyncProfile: 'https://skill-lync.com/profiles/guru-rishi-2atnz',
+          skillLyncCert: 'https://skill-lync.com/certificate/7vw5degkny4c6tb8',
+          kpis: [
+            { num: '10', accent: 'Verified Works', label: 'Power Systems, EV, Robotics & Embedded C' },
+            { num: '9.58', accent: '/ 10 CGPA', label: 'B.Tech EEE + PG EV Design & Development' },
+            { num: '1 yr 10', accent: 'mos', label: 'CTO & Founder’s Office @ Robomonk.ai' },
+            { num: '4', accent: 'Domains', label: 'Power Systems, EV, Embedded C, Robotics' }
+          ]
+        },
+        projects: [
+          {
+            id: 'lunaris', num: '01', cat: 'power-ev', catLabel: 'Power & EV',
+            affil: 'NASA Space Apps Challenge 2026 · Galactic Problem Solver',
+            title: 'LUNARIS — Lunar South Pole Solar-Power & Microgrid Mission Control',
+            summary: 'Full-stack lunar South Pole solar-power & battery microgrid dashboard integrating NASA JPL Horizons DE440 ephemeris, LRO LOLA topography, and MATLAB/Simulink verification.',
+            images: ['images/lunaris.jpg'],
+            tags: ['NASA JPL DE440', 'LRO LOLA', 'MATLAB/Simulink', 'Python', 'Microgrid'],
+            liveUrl: 'https://gamagpt.github.io/Lunar-Landing/', liveLabel: 'Launch LUNARIS Live ↗',
+            bullets: [
+              'Computes high-resolution Lunar South Pole solar irradiance windows combining NASA JPL Horizons DE440 ephemeris with LRO LOLA elevation horizon masking.',
+              'Models solar-battery microgrid DC bus regulation and Li-ion State of Charge across extreme lunar night survival cycles.',
+              'Built end-to-end Python data pipelines, MATLAB/Simulink verification, and an interactive mission-control web dashboard.'
+            ],
+            svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><circle cx="90" cy="90" r="46" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="90" cy="90" r="24" fill="rgba(41,151,255,0.22)" stroke="#2997ff" stroke-width="2"/><circle cx="132" cy="70" r="5" fill="#fbbf24"/><path d="M165 130 Q200 50 240 95 T305 60" stroke="#10b981" stroke-width="2.5"/><text x="165" y="42" fill="#38bdf8" font-family="monospace" font-size="10">SHACKLETON RIM · 89.54°S</text><text x="165" y="152" fill="#94a3b8" font-family="monospace" font-size="10">SOLAR FLUX + BATTERY SoC</text></svg>'
+          },
+          {
+            id: 'ev-sim', num: '02', cat: 'power-ev', catLabel: 'Power & EV',
+            affil: 'MATLAB/Simulink · Tata Nexon EV Benchmark · Real & AI Generative Analysis',
+            title: 'Modelling & Simulation of EV Performance Using Real-World Drive Cycles',
+            summary: 'Longitudinal EV powertrain simulation modelled on Tata Nexon EV specs (PMSM 106.4 kW, 215 Nm, 40.5 kWh Li-ion) with 1800s drive-cycle & AI generative analysis.',
+            images: ['images/ev-matlab.jpg', 'images/ev-cover.png'],
+            tags: ['MATLAB/Simulink', 'Tata Nexon EV', 'PMSM 106.4 kW', 'Drive Cycles', 'SoC Telemetry'],
+            bullets: [
+              'Benchmarked on Tata Nexon EV specs: Permanent Magnet Synchronous AC Motor (LR 106.4 kW / MR 95 kW, 215 Nm), 40.5 kWh & 30 kWh liquid-cooled IP67 Li-ion packs, 0–100 km/h in 8.9s.',
+              'Built full Simulink architecture integrating 1800-second Drive Cycle Source, Longitudinal Driver, PWM & H-Bridge controller, motor dynamics, tires, and real-time SoC telemetry.',
+              'Evaluated vehicle speed tracking, regenerative braking, and energy consumption using real-world and AI-generated drive cycles.'
+            ],
+            svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><rect x="20" y="55" width="66" height="44" rx="8" stroke="#38bdf8" fill="rgba(56,189,248,0.1)"/><text x="53" y="81" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="9">DRIVE CYC</text><line x1="86" y1="77" x2="118" y2="77" stroke="#94a3b8" stroke-width="2"/><rect x="118" y="55" width="76" height="44" rx="8" stroke="#2997ff" fill="rgba(41,151,255,0.14)"/><text x="156" y="81" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">PWM+PMSM</text><line x1="194" y1="77" x2="226" y2="77" stroke="#94a3b8" stroke-width="2"/><rect x="226" y="55" width="72" height="44" rx="8" stroke="#10b981" fill="rgba(16,185,129,0.12)"/><text x="262" y="81" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="9">40.5 kWh</text><text x="20" y="138" fill="#94a3b8" font-family="monospace" font-size="10">TATA NEXON EV · 215 Nm · 0-100 IN 8.9s</text></svg>'
+          },
+          {
+            id: 'pv-ev-pq', num: '03', cat: 'power-ev', catLabel: 'Power & EV',
+            affil: 'Narayana Engineering College · B.Tech Capstone (EEE)',
+            title: 'Power Quality Improvement in a PV-Based EV Charging Station Interfaced with Three-Phase Grid',
+            summary: 'Three-phase grid-tied Solar PV EV charger with Static Transfer Switch (STS), 6-switch VSC + MPPT active filtering, and Bi-Directional DC-DC converter.',
+            images: ['images/pv-ev-circuit.png', 'images/pv-ev-title.jpg'],
+            tags: ['3-Phase Grid', 'VSC + MPPT', 'STS', 'Bi-Directional DC-DC', 'THD Mitigation'],
+            bullets: [
+              'Architected a 3-phase grid-interfaced Solar PV EV charging station with Static Transfer Switch (STS) for seamless grid-connected and islanded operation.',
+              'Implemented a 6-switch Voltage Source Converter (VSC) with MPPT and active power filtering to mitigate grid current harmonics (THD) and maintain unity power factor.',
+              'Integrated a Bi-Directional DC-DC converter (Lev, Cev) to stabilize DC-link voltage and regulate EV battery charging. Guided by Mr. A. Prasad Reddy, M.Tech (Dept. of EEE).'
+            ],
+            svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><path d="M18 90 Q48 35 78 90 T138 90 T198 90 T258 90 T302 90" stroke="#2997ff" stroke-width="2.2"/><path d="M18 90 Q48 145 78 90 T138 90 T198 90 T258 90 T302 90" stroke="#38bdf8" stroke-width="1.6" opacity="0.65"/><text x="18" y="34" fill="#34d399" font-family="monospace" font-size="10">3-PHASE VSC + MPPT · UNITY PF</text><text x="18" y="156" fill="#94a3b8" font-family="monospace" font-size="10">STS + BI-DIRECTIONAL EV CONVERTER</text></svg>'
+          },
+          {
+            id: 'river-robot', num: '04', cat: 'robotics-iot', catLabel: 'Robotics & IoT',
+            affil: 'Spectrum 2025 · Robomonk · Environmental Robotics',
+            title: 'Cloud-Based IoRT River Cleaning Robot',
+            summary: 'Solar-powered dual-pontoon autonomous/remote aquatic waste-collection catamaran using Internet of Robotic Things (IoRT) cloud telemetry and conveyor collection.',
+            images: ['images/river-robot.jpg'],
+            tags: ['Robotics', 'IoRT', 'Cloud Computing', 'Solar Power', 'Water Quality'],
+            bullets: [
+              'Developed for Spectrum 2025 combining solar-powered dual-pontoon catamaran buoyancy, dual paddle-wheel propulsion, and an inclined debris conveyor belt.',
+              'Integrates Internet of Robotic Things (IoRT) cloud communication for remote monitoring, GPS location tracking, and bin-full alerts.',
+              'Includes onboard water quality measurement, harmful gas detection, and obstacle avoidance for scalable waterway remediation.'
+            ],
+            svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><rect x="65" y="42" width="190" height="84" rx="14" stroke="#38bdf8" fill="rgba(56,189,248,0.08)"/><rect x="112" y="26" width="96" height="32" rx="4" stroke="#fbbf24" fill="rgba(251,191,36,0.16)"/><text x="160" y="46" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="9">SOLAR PV</text><line x1="125" y1="70" x2="195" y2="112" stroke="#10b981" stroke-width="3"/><text x="160" y="152" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">IoRT CONVEYOR CATAMARAN · SPECTRUM 2025</text></svg>'
+          },
+          {
+            id: 'bomb-robot', num: '05', cat: 'robotics-iot', catLabel: 'Robotics & IoT',
+            affil: 'Safety-Critical Robotics · Manipulator Rover',
+            title: 'Bomb Defusal Robot — Remote-Controlled Safety Robotics',
+            summary: 'All-terrain 4WD remote-controlled EOD rover with multi-DOF articulated robotic manipulator arm, precision servo gripper, and wireless stand-off control.',
+            images: ['images/bomb-robot.jpg'],
+            tags: ['Robotics', 'Embedded Systems', 'Wireless Control', 'Manipulator Arm', 'Safety'],
+            bullets: [
+              'Engineered a 4-wheel all-terrain chassis powered by dual lithium-ion battery packs for stable traversal over sand and rough terrain.',
+              'Equipped with a multi-DOF articulated robotic arm and precision servo gripper for hazardous-object inspection and handling.',
+              'Wireless operator control allows safe stand-off operation during safety-critical EOD scenarios.'
+            ],
+            svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><rect x="85" y="96" width="150" height="36" rx="8" stroke="#2997ff" fill="rgba(41,151,255,0.14)"/><circle cx="110" cy="136" r="14" stroke="#94a3b8" stroke-width="3"/><circle cx="210" cy="136" r="14" stroke="#94a3b8" stroke-width="3"/><path d="M160 96 L140 54 L192 34" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><text x="160" y="166" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">4WD EOD ROVER · MULTI-DOF MANIPULATOR</text></svg>'
+          },
+          {
+            id: 'agri-robot', num: '06', cat: 'robotics-iot', catLabel: 'Robotics & IoT',
+            affil: 'Smart Agriculture · Multi-Modal Field Rover',
+            title: 'Barath Agri Robot — Multi-Purpose Smart Agricultural Robotics',
+            summary: '6-wheel agricultural automation rover supporting automated pesticide spraying, vertical-actuator seed sowing, weed detection, and crop monitoring.',
+            images: ['images/agri-robot.png'],
+            tags: ['Smart Agriculture', 'Robotics', 'Sensor Integration', 'Automation', '6WD Rover'],
+            bullets: [
+              'Designed a multi-purpose 6-wheel field rover to modernize farming through integrated autonomous and assisted operations.',
+              'Supports automated pesticide spraying (modular liquid tank), precision vertical-actuator seed sowing, and weed detection/removal.',
+              'Incorporates ultrasonic obstacle navigation and crop health monitoring sensors.'
+            ],
+            svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><rect x="76" y="54" width="168" height="58" rx="10" stroke="#10b981" fill="rgba(16,185,129,0.12)"/><circle cx="96" cy="126" r="12" stroke="#34d399" stroke-width="2.5"/><circle cx="160" cy="126" r="12" stroke="#34d399" stroke-width="2.5"/><circle cx="224" cy="126" r="12" stroke="#34d399" stroke-width="2.5"/><text x="160" y="87" text-anchor="middle" fill="#a7f3d0" font-family="monospace" font-size="10">SPRAY · SOW · WEED · MONITOR</text><text x="160" y="160" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">BARATH AGRI ROBOT · 6WD PLATFORM</text></svg>'
+          },
+          {
+            id: 'submarine-robot', num: '07', cat: 'robotics-iot', catLabel: 'Robotics & IoT',
+            affil: 'Dual-Microcontroller ROV · ESP32 + Arduino Uno',
+            title: 'IoT-Enabled Underwater Submarine Robot (Water Quality Monitoring)',
+            summary: 'Waterproof twin-hull underwater ROV for pH water-quality monitoring using decoupled ESP32 Wi-Fi IoT telemetry and Arduino Uno propulsion control.',
+            images: ['images/submarine-robot.jpg'],
+            tags: ['ESP32', 'Arduino Uno', 'pH Sensor', 'IoT Dashboard', 'Underwater ROV'],
+            bullets: [
+              'Implemented a decoupled dual-microcontroller architecture: ESP32 manages Wi-Fi networking and live IoT dashboard telemetry, while Arduino Uno controls motor drivers and underwater thrust propulsion.',
+              'Integrates a waterproof pH sensor to classify acidic, neutral, and alkaline water conditions in real time.',
+              'Built with a sealed twin-hull PVC frame for submerged stability and remote dashboard visualization.'
+            ],
+            svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><rect x="52" y="56" width="216" height="44" rx="22" stroke="#38bdf8" fill="rgba(56,189,248,0.12)"/><text x="160" y="82" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="10">ESP32 (Wi-Fi) + ARDUINO (THRUST)</text><text x="160" y="138" text-anchor="middle" fill="#10b981" font-family="monospace" font-size="11">LIVE pH: 7.12 (NEUTRAL)</text></svg>'
+          },
+          {
+            id: 'landing-gear', num: '08', cat: 'embedded-control', catLabel: 'Embedded & Control',
+            affil: 'Skill-Lync Verified Project · Aerospace Control in C',
+            title: 'Aircraft Landing Gear Retraction & Extension Control System (FSM)',
+            summary: 'Deterministic 6-state Finite State Machine in Embedded C governing aircraft landing gear retraction/extension with squat switch, limit switch, and hydraulic valve interlocks.',
+            images: ['images/landing-gear.jpg'],
+            tags: ['Embedded C', '6-State FSM', 'Aerospace Control', 'Safety Interlocks'],
+            liveUrl: 'https://skill-lync.com/student-projects/project-2-implement-the-code-for-controlling-the-retraction-and-extension-of-airplane-s-landing-gear-808',
+            liveLabel: 'Skill-Lync Project ↗',
+            bullets: [
+              'Implemented a 6-state Finite State Machine in Embedded C: Gear Down, Checking Before Takeoff, Raising Gear, Gear Up, Check Before Landing, and Lowering Gear.',
+              'Integrates pilot lever edge triggers, nose-gear squat switch, limit switch, directional hydraulic valve actuation, and cockpit lights (Green/Red/Off).',
+              'Verifies deterministic fail-safe transitions and hydraulic fault handling.'
+            ],
+            svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><rect x="18" y="66" width="80" height="36" rx="8" stroke="#10b981" fill="rgba(16,185,129,0.15)"/><text x="58" y="88" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="9">GEAR DOWN</text><line x1="98" y1="84" x2="120" y2="84" stroke="#94a3b8" stroke-width="2"/><rect x="120" y="66" width="80" height="36" rx="8" stroke="#38bdf8" fill="rgba(56,189,248,0.15)"/><text x="160" y="88" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="9">RAISING</text><line x1="200" y1="84" x2="222" y2="84" stroke="#94a3b8" stroke-width="2"/><rect x="222" y="66" width="80" height="36" rx="8" stroke="#6366f1" fill="rgba(99,102,241,0.15)"/><text x="262" y="88" text-anchor="middle" fill="#a5b4fc" font-family="monospace" font-size="9">GEAR UP</text><text x="160" y="138" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">6-STATE AEROSPACE FSM · EMBEDDED C</text></svg>'
+          },
+          {
+            id: 'dc-motor-pwm', num: '09', cat: 'embedded-control', catLabel: 'Embedded & Control',
+            affil: 'Skill-Lync Verified Project · Bare-Metal AVR (ATmega32)',
+            title: 'DC Motor PWM Speed & Direction Control with Live LCD Monitoring',
+            summary: 'Bare-metal ATmega32 (16 MHz) Embedded C firmware driving an L293D H-bridge via Timer0 PWM and external interrupt INT0 with live 16×2 HD44780 LCD readout.',
+            images: ['images/dc-motor-pwm.jpg'],
+            tags: ['ATmega32 (AVR)', 'Embedded C', 'Timer0 PWM', 'INT0 Interrupt', 'L293D & 16x2 LCD'],
+            liveUrl: 'https://skill-lync.com/student-projects/project-1-controlling-a-dc-motor-using-pwm-and-monitoring-its-running-status-553',
+            liveLabel: 'Skill-Lync Project ↗',
+            bullets: [
+              'Developed bare-metal Embedded C firmware on ATmega32 (16 MHz) interfacing with an L293D bidirectional H-bridge motor driver and 16×2 HD44780 LCD.',
+              'Hardware push-buttons control Power ON/OFF (Port C3), Rotation Direction CW/CCW (Port D1), and external interrupt INT0 (Port D2) adjusting Timer0 PWM duty cycle (TCCR0/OCR0).',
+              'Continuously updates real-time motor running status and direction on the 16×2 character LCD.'
+            ],
+            svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><path d="M24 112 L24 62 L72 62 L72 112 L108 112 L108 62 L156 62 L156 112 L192 112 L192 62 L240 62 L240 112 L296 112" stroke="#38bdf8" stroke-width="2.5"/><text x="24" y="42" fill="#10b981" font-family="monospace" font-size="10">ATMEGA32 TIMER0 PWM · OCR0 DUTY</text><text x="24" y="146" fill="#94a3b8" font-family="monospace" font-size="10">L293D H-BRIDGE + 16x2 HD44780 LCD</text></svg>'
+          },
+          {
+            id: 'rtih', num: '10', cat: 'innovation', catLabel: 'Innovation & Leadership',
+            affil: 'Andhra Pradesh Flagship Innovation Hub · Startup & Entrepreneurship',
+            title: 'Ratan Tata Innovation Hub (RTIH) — Member & Deep-Tech Ecosystem Participant',
+            summary: 'Active member of Andhra Pradesh’s flagship Hub-and-Spoke startup acceleration and deep-tech innovation network spanning AI, clean energy, agri-tech, and hardware.',
+            images: ['images/rtih.jpg'],
+            tags: ['Deep-Tech Innovation', 'Startup Ecosystem', 'Hardware Prototyping', 'Leadership'],
+            liveUrl: 'https://lnkd.in/p/dP6ic_4b', liveLabel: 'View LinkedIn Post ↗',
+            bullets: [
+              'Active member and participant in the Ratan Tata Innovation Hub (RTIH), Andhra Pradesh’s flagship deep-tech and entrepreneurship hub-and-spoke ecosystem.',
+              'Engaged in startup acceleration, prototype validation, and product-to-market strategy across AI, clean energy, and agri-tech hardware.',
+              'Complements executive technical leadership experience as CTO & Founder’s Office at Robomonk.ai.'
+            ],
+            svg: '<svg viewBox="0 0 320 180" width="100%" height="100%" fill="none"><circle cx="160" cy="84" r="32" stroke="#2997ff" stroke-width="2" fill="rgba(41,151,255,0.16)"/><circle cx="76" cy="54" r="14" stroke="#38bdf8" stroke-width="1.5"/><circle cx="244" cy="54" r="14" stroke="#38bdf8" stroke-width="1.5"/><circle cx="76" cy="116" r="14" stroke="#10b981" stroke-width="1.5"/><circle cx="244" cy="116" r="14" stroke="#10b981" stroke-width="1.5"/><line x1="90" y1="60" x2="130" y2="74" stroke="#94a3b8"/><line x1="230" y1="60" x2="190" y2="74" stroke="#94a3b8"/><line x1="90" y1="110" x2="130" y2="94" stroke="#94a3b8"/><line x1="230" y1="110" x2="190" y2="94" stroke="#94a3b8"/><text x="160" y="88" text-anchor="middle" fill="#fff" font-family="monospace" font-size="11" font-weight="700">RTIH</text><text x="160" y="154" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">RATAN TATA INNOVATION HUB NETWORK</text></svg>'
+          }
+        ],
+        credentials: [
+          { eyebrow: '2026 Award', title: 'NASA Space Apps Challenge 2026', desc: 'Galactic Problem Solver — LUNARIS Lunar South Pole Solar Microgrid', links: [{ label: 'View Live Project ↗', url: 'https://gamagpt.github.io/Lunar-Landing/' }] },
+          { eyebrow: 'Postgraduate Certification', title: 'Skill-Lync PG Program in EV Design', desc: 'Electric Vehicle Design & Development, MATLAB/Simulink & Embedded C', links: [{ label: 'Certificate ↗', url: 'https://skill-lync.com/certificate/7vw5degkny4c6tb8' }, { label: 'Profile ↗', url: 'https://skill-lync.com/profiles/guru-rishi-2atnz' }] },
+          { eyebrow: 'Microsoft Certified · 2022', title: 'MTA: Programming Using Python', desc: 'Microsoft Technology Associate — Introduction to Programming Using Python', badge: 'VERIFIED CREDENTIAL' }
+        ],
+        experience: [
+          { role: 'Chief Technology Officer & Founder’s Office', org: 'Robomonk.ai • Robotics & Deep-Tech', date: 'Jul 2024 – Apr 2026 (1 yr 10 mos)' },
+          { role: 'Founder’s Office', org: 'Technotran', date: 'Jul 2024 – Jan 2026' },
+          { role: 'Robotics Instructor (USA)', org: 'BrightCHAMPS • Remote', date: 'Mar 2024 – Jul 2024' },
+          { role: 'Summer Intern — Thermal / Power Generation', org: 'APGENCO • Nelatur, Nellore', date: 'May 2023 – Jun 2023' }
+        ],
+        education: [
+          { role: 'M.Sc. Power Engineering', org: 'Brandenburg University of Technology (BTU) Cottbus-Senftenberg, Germany', date: 'Oct 2026 – Aug 2028' },
+          { role: 'Postgraduate Degree, Electric Vehicle Design & Development', org: 'Skill-Lync', date: 'Jan 2023 – Jun 2025' },
+          { role: 'B.Tech, Electrical & Electronics Engineering', org: 'Narayana Engineering College, India', date: 'Oct 2020 – Jun 2024 · CGPA: 9.58 / 10' }
+        ],
+        skills: [
+          { icon: '⚡', title: 'Power & Energy Systems', items: ['Electrical Power Systems', 'Three-Phase Grid & Power Quality', 'PV & Renewable Integration', 'MPPT & VSC / Bi-Directional Converters', 'EV Drivetrain & Drive Cycles'] },
+          { icon: '⚙', title: 'Simulation & Control Engineering', items: ['MATLAB & Simulink', 'System Modelling', 'Finite State Machines (FSM)', 'Control Systems Design', 'Power Electronics'] },
+          { icon: '🤖', title: 'Embedded Systems & Robotics', items: ['Embedded C', 'ATmega32 / AVR', 'Arduino Uno', 'ESP32', 'PWM & Interrupts', 'L293D & Motor Drivers', 'IoT / IoRT Cloud Dashboards', 'Sensors & Actuators'] },
+          { icon: '💻', title: 'Programming & Languages', items: ['Python', 'C', 'HTML / JS / React', 'Git & GitHub', 'English (Professional)', 'Telugu (Native)', 'German (Elementary)', 'Hindi (Elementary)'] }
+        ]
+      };
 
+      let appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      let activeFilter = 'all';
+
+      /* ======================================================================
+         3. RENDER FULL PORTFOLIO FROM STATE
+         ====================================================================== */
+      const profilePhoto = document.getElementById('profilePhoto');
+      const portraitFallback = document.getElementById('portraitFallback');
+
+      function setProfileLoaded(ok) {
+        portraitFallback.classList.toggle('hidden', ok);
+        profilePhoto.style.opacity = ok ? '1' : '0';
+      }
+
+      function renderProfile() {
+        const p = appData.profile;
+        document.getElementById('heroAvailText').textContent = p.avail;
+        document.getElementById('heroName').textContent = p.name;
+        document.getElementById('heroSummary').textContent = p.summary;
+        document.getElementById('heroLunarisLink').href = p.lunaris;
+        document.getElementById('heroLinkedinLink').href = p.linkedin;
+        document.getElementById('labLunarisLink').href = p.lunaris;
+        document.getElementById('pubSubstackLink').href = p.substack;
+        document.getElementById('copyEmailBtn').textContent = 'Copy ' + p.email;
+        document.getElementById('copyPhoneBtn').textContent = 'Copy ' + (p.phoneDisplay || p.phone);
+        document.getElementById('dockLinkedin').href = p.linkedin;
+        document.getElementById('dockSubstack').href = p.substack;
+        document.getElementById('dockSkillLync').href = p.skillLyncProfile;
+        document.getElementById('dockLunaris').href = p.lunaris;
+
+        // Smart Portrait Resolution (relative -> raw GitHub -> clean GYG monogram)
+        const pair = resolveImgPair(p.portrait || 'profile.jpg');
+        profilePhoto.dataset.triedFb = '0';
+        profilePhoto.onload = function () { if (profilePhoto.naturalWidth > 0) setProfileLoaded(true); };
+        profilePhoto.onerror = function () {
+          if (pair.fallback && profilePhoto.dataset.triedFb !== '1') {
+            profilePhoto.dataset.triedFb = '1';
+            profilePhoto.src = pair.fallback;
+          } else {
+            setProfileLoaded(false);
+          }
+        };
+        profilePhoto.src = pair.primary;
+
+        // KPI Strip
+        document.getElementById('kpiStrip').innerHTML = (p.kpis || []).map(function (k) {
+          return '<div class="kpi-card"><div class="kpi-num tabular">' + k.num + ' <span>' + k.accent + '</span></div><div class="kpi-label">' + k.label + '</div></div>';
+        }).join('');
+      }
+
+      function renderFilterPills() {
+        const counts = {
+          all: appData.projects.length,
+          'power-ev': appData.projects.filter(function (x) { return x.cat === 'power-ev'; }).length,
+          'robotics-iot': appData.projects.filter(function (x) { return x.cat === 'robotics-iot'; }).length,
+          'embedded-control': appData.projects.filter(function (x) { return x.cat === 'embedded-control'; }).length,
+          innovation: appData.projects.filter(function (x) { return x.cat === 'innovation'; }).length
+        };
+        const defs = [
+          { k: 'all', l: 'All' }, { k: 'power-ev', l: 'Power & EV' },
+          { k: 'robotics-iot', l: 'Robotics & IoT' }, { k: 'embedded-control', l: 'Embedded & Control' },
+          { k: 'innovation', l: 'Innovation & Leadership' }
+        ];
+        const wrap = document.getElementById('filterPills');
+        wrap.innerHTML = defs.map(function (d) {
+          return '<button type="button" class="filter-pill ' + (activeFilter === d.k ? 'active' : '') + '" data-filter="' + d.k + '">' + d.l + ' (' + counts[d.k] + ')</button>';
+        }).join('');
+        wrap.querySelectorAll('.filter-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeFilter = btn.getAttribute('data-filter');
+            renderFilterPills();
+            applyProjectFilters();
+          });
+        });
+      }
+
+      const projectsGrid = document.getElementById('projectsGrid');
       function renderProjects() {
+        renderFilterPills();
         projectsGrid.innerHTML = '';
-        PROJECTS.forEach(function (p) {
-          const primaryImg = p.images[0];
+        appData.projects.forEach(function (p) {
+          const primaryPath = (p.images && p.images[0]) ? p.images[0] : '';
+          const pair = resolveImgPair(primaryPath);
           const card = document.createElement('article');
           card.className = 'proj-card reveal visible';
           card.setAttribute('data-cat', p.cat);
-          card.setAttribute('data-search', (p.title + ' ' + p.affil + ' ' + p.summary + ' ' + p.tags.join(' ')).toLowerCase());
+          card.setAttribute('data-search', (p.title + ' ' + p.affil + ' ' + p.summary + ' ' + (p.tags || []).join(' ')).toLowerCase());
 
           card.innerHTML =
-            '<div class="proj-banner" data-banner-for="' + primaryImg + '">' +
+            '<div class="proj-banner">' +
               '<span class="proj-num-badge">' + p.num + '</span>' +
               '<span class="proj-cat-badge">' + p.catLabel + '</span>' +
-              '<img src="' + getImgSrc(primaryImg) + '" alt="' + p.title + '" data-expected="' + primaryImg + '" />' +
-              '<div class="proj-fallback-svg">' + p.svg + '</div>' +
-              '<span class="file-hint-badge">' + primaryImg + '</span>' +
+              (pair.primary ? '<img src="' + pair.primary + '" alt="' + p.title + '" />' : '') +
+              '<div class="proj-fallback-svg">' + (p.svg || DEFAULT_DATA.projects[0].svg) + '</div>' +
             '</div>' +
             '<div class="proj-body">' +
               '<div>' +
@@ -2084,37 +2305,85 @@
               '</div>' +
               '<div>' +
                 '<div class="tag-row" style="margin-bottom:14px;">' +
-                  p.tags.slice(0, 4).map(function (t) { return '<span class="chip">' + t + '</span>'; }).join('') +
+                  (p.tags || []).slice(0, 4).map(function (t) { return '<span class="chip">' + t + '</span>'; }).join('') +
                 '</div>' +
                 '<div class="proj-actions">' +
                   '<button type="button" class="btn-sm-primary" data-open-case="' + p.id + '">Open Case Study</button>' +
-                  (p.liveUrl ? '<a href="' + p.liveUrl + '" target="_blank" rel="noopener noreferrer" class="btn-sm-glass">' + p.liveLabel + '</a>' : '') +
+                  (p.liveUrl ? '<a href="' + p.liveUrl + '" target="_blank" rel="noopener noreferrer" class="btn-sm-glass">' + (p.liveLabel || 'Open Link ↗') + '</a>' : '') +
                 '</div>' +
               '</div>' +
             '</div>';
 
           const imgEl = card.querySelector('img');
-          const bannerEl = card.querySelector('.proj-banner');
-          imgEl.addEventListener('load', function () {
-            if (imgEl.naturalWidth > 0) {
-              imgEl.classList.remove('img-missing');
-              bannerEl.classList.add('has-photo');
-            }
-          });
-          imgEl.addEventListener('error', function () {
-            imgEl.classList.add('img-missing');
-            bannerEl.classList.remove('has-photo');
-          });
+          if (imgEl) {
+            imgEl.dataset.triedFb = '0';
+            imgEl.addEventListener('load', function () {
+              if (imgEl.naturalWidth > 0) imgEl.classList.remove('img-missing');
+            });
+            imgEl.addEventListener('error', function () {
+              if (pair.fallback && imgEl.dataset.triedFb !== '1') {
+                imgEl.dataset.triedFb = '1';
+                imgEl.src = pair.fallback;
+              } else {
+                imgEl.classList.add('img-missing');
+              }
+            });
+          }
           card.querySelector('[data-open-case]').addEventListener('click', function () { openCaseModal(p.id); });
           projectsGrid.appendChild(card);
         });
+        applyProjectFilters();
       }
-      renderProjects();
 
-      /* Category Filter & Real-Time Search */
-      let activeFilter = 'all';
+      function renderCredentials() {
+        document.getElementById('credsGrid').innerHTML = (appData.credentials || []).map(function (c) {
+          const footer = c.links
+            ? '<div style="display:flex;gap:12px;flex-wrap:wrap;">' + c.links.map(function (l) { return '<a href="' + l.url + '" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;font-weight:600;color:var(--accent-2);">' + l.label + '</a>'; }).join('') + '</div>'
+            : '<span class="mono" style="font-size:11.5px;color:var(--status-green);">' + (c.badge || '') + '</span>';
+          return '<div class="cred-card"><div><span class="eyebrow">' + c.eyebrow + '</span><h3 style="font-size:16px;font-weight:700;margin-bottom:4px;">' + c.title + '</h3><p style="font-size:13px;color:var(--text-secondary);">' + c.desc + '</p></div>' + footer + '</div>';
+        }).join('');
+      }
+
+      function renderJourneyAndSkills() {
+        document.getElementById('expList').innerHTML = (appData.experience || []).map(function (e) {
+          return '<div class="tl-card"><div class="tl-role">' + e.role + '</div><div class="tl-org">' + e.org + '</div><div class="tl-date">' + e.date + '</div></div>';
+        }).join('');
+        document.getElementById('eduList').innerHTML = (appData.education || []).map(function (e) {
+          return '<div class="tl-card"><div class="tl-role">' + e.role + '</div><div class="tl-org">' + e.org + '</div><div class="tl-date">' + e.date + '</div></div>';
+        }).join('');
+        document.getElementById('pillarsGrid').innerHTML = (appData.skills || []).map(function (s) {
+          return '<div class="pillar-card"><h3 class="pillar-title"><span>' + (s.icon || '⚡') + '</span> ' + s.title + '</h3><div class="skill-pills">' + (s.items || []).map(function (i) { return '<span class="skill-pill">' + i + '</span>'; }).join('') + '</div></div>';
+        }).join('');
+      }
+
+      function renderAll() {
+        renderProfile();
+        renderProjects();
+        renderCredentials();
+        renderJourneyAndSkills();
+        rebuildCommands();
+      }
+
+      /* Silent GitHub Auto-Sync on Load */
+      async function hydrateFromGitHub() {
+        const urls = ['./' + ghCfg.dataFile + '?t=' + Date.now(), rawBase() + '/' + ghCfg.dataFile + '?t=' + Date.now()];
+        for (let i = 0; i < urls.length; i++) {
+          try {
+            const res = await fetch(urls[i], { cache: 'no-store' });
+            if (res.ok) {
+              const json = await res.json();
+              if (json && json.profile && Array.isArray(json.projects)) {
+                appData = Object.assign({}, DEFAULT_DATA, json, { profile: Object.assign({}, DEFAULT_DATA.profile, json.profile) });
+                renderAll();
+                return;
+              }
+            }
+          } catch (e) {}
+        }
+      }
+
+      /* Search Filter */
       const searchInput = document.getElementById('projectSearch');
-
       function applyProjectFilters() {
         const q = (searchInput.value || '').toLowerCase().trim();
         document.querySelectorAll('#projectsGrid .proj-card').forEach(function (c) {
@@ -2123,38 +2392,41 @@
           c.classList.toggle('hidden-card', !(catOk && qOk));
         });
       }
-      document.querySelectorAll('.filter-pill').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          activeFilter = btn.getAttribute('data-filter');
-          document.querySelectorAll('.filter-pill').forEach(function (b) { b.classList.toggle('active', b === btn); });
-          applyProjectFilters();
-        });
-      });
       searchInput.addEventListener('input', applyProjectFilters);
 
       /* ======================================================================
-         3. CASE STUDY MODAL
+         4. CASE STUDY MODAL
          ====================================================================== */
       const caseModal = document.getElementById('caseModal');
       function openCaseModal(id) {
-        const p = PROJECTS.find(function (item) { return item.id === id; });
+        const p = appData.projects.find(function (item) { return item.id === id; });
         if (!p) return;
         document.getElementById('cmMeta').textContent = p.num + ' · ' + p.affil;
         document.getElementById('cmTitle').textContent = p.title;
         document.getElementById('cmDesc').textContent = p.summary;
-        document.getElementById('cmBullets').innerHTML = p.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('');
-        document.getElementById('cmTags').innerHTML = p.tags.map(function (t) { return '<span class="chip">' + t + '</span>'; }).join('');
+        document.getElementById('cmBullets').innerHTML = (p.bullets || []).map(function (b) { return '<li>' + b + '</li>'; }).join('');
+        document.getElementById('cmTags').innerHTML = (p.tags || []).map(function (t) { return '<span class="chip">' + t + '</span>'; }).join('');
         document.getElementById('cmLinks').innerHTML = p.liveUrl
-          ? '<a href="' + p.liveUrl + '" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding:8px 16px;font-size:12.5px;">' + p.liveLabel + '</a>'
+          ? '<a href="' + p.liveUrl + '" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding:8px 16px;font-size:12.5px;">' + (p.liveLabel || 'Open Link ↗') + '</a>'
           : '';
 
         const gallery = document.getElementById('cmGallery');
         gallery.innerHTML = '';
-        p.images.forEach(function (imgPath) {
+        (p.images || []).forEach(function (imgPath) {
+          const pair = resolveImgPair(imgPath);
+          if (!pair.primary) return;
           const img = document.createElement('img');
-          img.src = getImgSrc(imgPath);
+          img.src = pair.primary;
           img.alt = p.title;
-          img.onerror = function () { img.style.display = 'none'; };
+          img.dataset.triedFb = '0';
+          img.onerror = function () {
+            if (pair.fallback && img.dataset.triedFb !== '1') {
+              img.dataset.triedFb = '1';
+              img.src = pair.fallback;
+            } else {
+              img.style.display = 'none';
+            }
+          };
           gallery.appendChild(img);
         });
 
@@ -2171,87 +2443,7 @@
       caseModal.addEventListener('click', function (e) { if (e.target === caseModal) closeCaseModal(); });
 
       /* ======================================================================
-         4. LOCAL PHOTO PREVIEWER & PROFILE PHOTO HANDLER
-         ====================================================================== */
-      const EXPECTED_FILES = [
-        'profile.jpg', 'lunaris.jpg', 'ev-matlab.jpg', 'ev-cover.png',
-        'pv-ev-circuit.png', 'pv-ev-title.jpg', 'river-robot.jpg', 'bomb-robot.jpg',
-        'agri-robot.png', 'submarine-robot.jpg', 'landing-gear.jpg', 'dc-motor-pwm.jpg', 'rtih.jpg'
-      ];
-      const profilePhoto = document.getElementById('profilePhoto');
-      const portraitFallback = document.getElementById('portraitFallback');
-
-      function setProfileLoaded(ok) {
-        portraitFallback.classList.toggle('hidden', ok);
-        profilePhoto.style.opacity = ok ? '1' : '0';
-      }
-      profilePhoto.addEventListener('load', function () { if (profilePhoto.naturalWidth > 0) setProfileLoaded(true); });
-      profilePhoto.addEventListener('error', function () { setProfileLoaded(false); });
-      if (profilePhoto.complete) setProfileLoaded(profilePhoto.naturalWidth > 0);
-
-      document.getElementById('quickProfileBtn').addEventListener('click', function () {
-        document.getElementById('quickProfileInput').click();
-      });
-      document.getElementById('quickProfileInput').addEventListener('change', function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const url = URL.createObjectURL(file);
-        localImageMap['profile.jpg'] = url;
-        profilePhoto.src = url;
-        setProfileLoaded(true);
-        showToast('Portrait preview loaded!');
-      });
-
-      const photoModal = document.getElementById('photoModal');
-      const photoChecklist = document.getElementById('photoChecklist');
-      function renderPhotoChecklist() {
-        photoChecklist.innerHTML = EXPECTED_FILES.map(function (f) {
-          const ok = Boolean(localImageMap[f]);
-          return '<div class="photo-slot"><code>images/' + f + '</code><span class="slot-status ' + (ok ? 'loaded' : '') + '">' + (ok ? 'LOADED ✓' : 'Waiting') + '</span></div>';
-        }).join('');
-      }
-      function openPhotoModal() {
-        renderPhotoChecklist();
-        photoModal.classList.add('open');
-        photoModal.setAttribute('aria-hidden', 'false');
-      }
-      function closePhotoModal() {
-        photoModal.classList.remove('open');
-        photoModal.setAttribute('aria-hidden', 'true');
-      }
-      document.getElementById('openPhotoMgrBtn').addEventListener('click', openPhotoModal);
-      document.getElementById('openPhotoMgrBtn2').addEventListener('click', openPhotoModal);
-      document.getElementById('pmClose').addEventListener('click', closePhotoModal);
-      photoModal.addEventListener('click', function (e) { if (e.target === photoModal) closePhotoModal(); });
-
-      document.getElementById('bulkPhotoBtn').addEventListener('click', function () {
-        document.getElementById('bulkPhotoInput').click();
-      });
-      document.getElementById('bulkPhotoInput').addEventListener('change', function (e) {
-        const files = Array.from(e.target.files || []);
-        if (!files.length) return;
-        let matched = 0;
-        files.forEach(function (file) {
-          const name = file.name.toLowerCase();
-          const url = URL.createObjectURL(file);
-          localImageMap[name] = url;
-          if (name === 'profile.jpg' || name.indexOf('profile') !== -1) {
-            localImageMap['profile.jpg'] = url;
-            profilePhoto.src = url;
-            setProfileLoaded(true);
-            matched++;
-          } else {
-            matched++;
-          }
-        });
-        renderProjects();
-        applyProjectFilters();
-        renderPhotoChecklist();
-        showToast('Loaded ' + matched + ' local image(s) for preview!');
-      });
-
-      /* ======================================================================
-         5. 3-THEME SWITCHER, NAV & ROLE TICKER
+         5. 3-THEME SWITCHER, NAV, ROLE TICKER & ACCORDION
          ====================================================================== */
       const themes = ['obsidian', 'light', 'emerald'];
       const themeNames = { obsidian: 'Obsidian Dark', light: 'Titanium Light', emerald: 'Emerald Grid' };
@@ -2268,10 +2460,10 @@
         showToast('Theme: ' + themeNames[next]);
       });
 
-      const roles = ['Power Systems & EV Simulation', 'Embedded Control & Robotics', 'Aerospace & Microgrid Engineering'];
       const roleTicker = document.getElementById('roleTicker');
       let rIdx = 0;
       setInterval(function () {
+        const roles = (appData.profile.roles && appData.profile.roles.length) ? appData.profile.roles : DEFAULT_DATA.profile.roles;
         roleTicker.classList.add('out');
         setTimeout(function () {
           rIdx = (rIdx + 1) % roles.length;
@@ -2280,7 +2472,6 @@
         }, 300);
       }, 3200);
 
-      /* Scroll progress & mobile menu */
       const scrollProgress = document.getElementById('scrollProgress');
       const navAnchors = document.querySelectorAll('#navLinks a');
       const secIds = ['overview', 'projects', 'labs', 'experience', 'skills', 'contact'];
@@ -2307,7 +2498,6 @@
         a.addEventListener('click', function () { mobileDrawer.classList.remove('open'); });
       });
 
-      /* Scroll Reveal */
       const io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
@@ -2315,7 +2505,6 @@
       }, { threshold: 0.08 });
       document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
-      /* Earlier Roles Accordion */
       const earlierBtn = document.getElementById('earlierBtn');
       const earlierPanel = document.getElementById('earlierPanel');
       earlierBtn.addEventListener('click', function () {
@@ -2339,8 +2528,7 @@
 
       function setupCanvas(id) {
         const c = document.getElementById(id);
-        const ctx = c.getContext('2d');
-        return { c: c, ctx: ctx, w: 0, h: 0 };
+        return { c: c, ctx: c.getContext('2d'), w: 0, h: 0 };
       }
       const heroC = setupCanvas('heroCanvas');
       const lunarisC = setupCanvas('lunarisCanvas');
@@ -2355,13 +2543,10 @@
         obj.c.height = obj.h * dpr;
         obj.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      function resizeAllCanvases() {
-        [heroC, lunarisC, pqC, pwmC].forEach(resizeCanvasObj);
-      }
+      function resizeAllCanvases() { [heroC, lunarisC, pqC, pwmC].forEach(resizeCanvasObj); }
       window.addEventListener('resize', resizeAllCanvases);
       resizeAllCanvases();
 
-      /* Lab 1: LUNARIS Slider */
       const lunarisSlider = document.getElementById('lunarisSlider');
       function updateLunaris() {
         const elev = parseFloat(lunarisSlider.value);
@@ -2381,7 +2566,6 @@
       lunarisSlider.addEventListener('input', updateLunaris);
       updateLunaris();
 
-      /* Lab 2: 3-Phase PQ Toggle */
       let pqFiltered = false;
       const pqDistortedBtn = document.getElementById('pqDistortedBtn');
       const pqFilteredBtn = document.getElementById('pqFilteredBtn');
@@ -2406,7 +2590,6 @@
         document.getElementById('rdIeee').textContent = 'PASS'; document.getElementById('rdIeee').style.color = '#10b981';
       });
 
-      /* Lab 3: 6-State FSM + AVR PWM */
       let leverUp = false, squatOpen = true, limitClosed = false, fsmState = 0;
       const swLever = document.getElementById('swLever');
       const swSquat = document.getElementById('swSquat');
@@ -2429,22 +2612,13 @@
         else { fsmLight.textContent = 'LIGHT: RED (IN TRANSIT)'; fsmLight.style.color = '#f43f5e'; }
       }
       swLever.addEventListener('click', function () {
-        leverUp = !leverUp;
-        swLever.textContent = 'Pilot Lever: ' + (leverUp ? 'UP' : 'DOWN');
-        swLever.classList.toggle('on', leverUp);
-        computeFSM();
+        leverUp = !leverUp; swLever.textContent = 'Pilot Lever: ' + (leverUp ? 'UP' : 'DOWN'); swLever.classList.toggle('on', leverUp); computeFSM();
       });
       swSquat.addEventListener('click', function () {
-        squatOpen = !squatOpen;
-        swSquat.textContent = 'Squat Switch: ' + (squatOpen ? 'OPEN (Air)' : 'CLOSED (Gnd)');
-        swSquat.classList.toggle('on', squatOpen);
-        computeFSM();
+        squatOpen = !squatOpen; swSquat.textContent = 'Squat Switch: ' + (squatOpen ? 'OPEN (Air)' : 'CLOSED (Gnd)'); swSquat.classList.toggle('on', squatOpen); computeFSM();
       });
       swLimit.addEventListener('click', function () {
-        limitClosed = !limitClosed;
-        swLimit.textContent = 'Limit Switch: ' + (limitClosed ? 'CLOSED' : 'OPEN');
-        swLimit.classList.toggle('on', limitClosed);
-        computeFSM();
+        limitClosed = !limitClosed; swLimit.textContent = 'Limit Switch: ' + (limitClosed ? 'CLOSED' : 'OPEN'); swLimit.classList.toggle('on', limitClosed); computeFSM();
       });
       computeFSM();
 
@@ -2454,27 +2628,18 @@
       function updateLCD() {
         const d = pwmOn ? pwmSlider.value : 0;
         document.getElementById('pwmVal').textContent = pwmSlider.value + '%';
-        lcdScreen.innerHTML =
-          '<div>MOTOR: ' + (pwmOn ? (pwmCw ? 'CW  RUN ' : 'CCW RUN ') : 'STOPPED ') + '</div>' +
-          '<div>PWM DUTY: ' + String(d).padStart(3, ' ') + '%</div>';
+        lcdScreen.innerHTML = '<div>MOTOR: ' + (pwmOn ? (pwmCw ? 'CW  RUN ' : 'CCW RUN ') : 'STOPPED ') + '</div><div>PWM DUTY: ' + String(d).padStart(3, ' ') + '%</div>';
       }
       pwmSlider.addEventListener('input', updateLCD);
       document.getElementById('pwmPowerBtn').addEventListener('click', function (e) {
-        pwmOn = !pwmOn;
-        e.target.textContent = 'Port C3: ' + (pwmOn ? 'PWR ON' : 'PWR OFF');
-        e.target.classList.toggle('on', pwmOn);
-        updateLCD();
+        pwmOn = !pwmOn; e.target.textContent = 'Port C3: ' + (pwmOn ? 'PWR ON' : 'PWR OFF'); e.target.classList.toggle('on', pwmOn); updateLCD();
       });
       document.getElementById('pwmDirBtn').addEventListener('click', function (e) {
-        pwmCw = !pwmCw;
-        e.target.textContent = 'Port D1: ' + (pwmCw ? 'CW' : 'CCW');
-        updateLCD();
+        pwmCw = !pwmCw; e.target.textContent = 'Port D1: ' + (pwmCw ? 'CW' : 'CCW'); updateLCD();
       });
       updateLCD();
 
-      /* Master 60fps Animation Loop */
       function animate(t) {
-        // 1. Hero Subtle 3-Phase Wave
         const hctx = heroC.ctx;
         hctx.clearRect(0, 0, heroC.w, heroC.h);
         const isLight = root.getAttribute('data-theme') === 'light';
@@ -2489,15 +2654,11 @@
           hctx.stroke();
         });
 
-        // 2. LUNARIS Telemetry
         if (document.getElementById('lab-lunaris').classList.contains('active')) {
           const ctx = lunarisC.ctx, w = lunarisC.w, h = lunarisC.h;
           ctx.clearRect(0, 0, w, h);
           const norm = parseFloat(lunarisSlider.value) / 90;
-          [
-            { col: '#38bdf8', base: 0.16 + norm * 0.62, amp: 0.16, ph: 0 },
-            { col: '#10b981', base: 0.24 + norm * 0.54, amp: 0.1, ph: 1.5 }
-          ].forEach(function (cv) {
+          [{ col: '#38bdf8', base: 0.16 + norm * 0.62, amp: 0.16, ph: 0 }, { col: '#10b981', base: 0.24 + norm * 0.54, amp: 0.1, ph: 1.5 }].forEach(function (cv) {
             ctx.beginPath();
             for (let x = 0; x <= w; x += 6) {
               const v = Math.max(0.08, Math.min(0.94, cv.base + Math.sin((x / w) * 6 - t * 0.0012 + cv.ph) * cv.amp));
@@ -2508,7 +2669,6 @@
           });
         }
 
-        // 3. 3-Phase PQ Oscilloscope
         if (document.getElementById('lab-pq').classList.contains('active')) {
           const ctx = pqC.ctx, w = pqC.w, h = pqC.h, mid = h * 0.5;
           ctx.clearRect(0, 0, w, h);
@@ -2527,7 +2687,6 @@
           });
         }
 
-        // 4. AVR PWM Square Wave
         if (document.getElementById('lab-fsm').classList.contains('active')) {
           const ctx = pwmC.ctx, w = pwmC.w, h = pwmC.h;
           ctx.clearRect(0, 0, w, h);
@@ -2542,13 +2701,12 @@
           }
           ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2; ctx.stroke();
         }
-
         requestAnimationFrame(animate);
       }
       requestAnimationFrame(animate);
 
       /* ======================================================================
-         7. CLIPBOARD COPY + TOAST + ⌘K SPOTLIGHT SEARCH
+         7. CLIPBOARD COPY, TOAST & ⌘K SPOTLIGHT SEARCH (RECRUITER-CLEAN)
          ====================================================================== */
       const toast = document.getElementById('toast');
       const toastText = document.getElementById('toastText');
@@ -2557,7 +2715,7 @@
         toastText.textContent = msg;
         toast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2800);
       }
       function copyText(val, label) {
         const ta = document.createElement('textarea');
@@ -2568,29 +2726,29 @@
         document.body.removeChild(ta);
         showToast(label);
       }
-      document.getElementById('heroCopyEmail').addEventListener('click', function () { copyText('gururishiyadav@gmail.com', 'Email copied: gururishiyadav@gmail.com'); });
-      document.getElementById('copyEmailBtn').addEventListener('click', function () { copyText('gururishiyadav@gmail.com', 'Email copied: gururishiyadav@gmail.com'); });
-      document.getElementById('copyPhoneBtn').addEventListener('click', function () { copyText('+4915511561397', 'Phone copied: +49 155 11561397'); });
+      document.getElementById('heroCopyEmail').addEventListener('click', function () { copyText(appData.profile.email, 'Email copied: ' + appData.profile.email); });
+      document.getElementById('copyEmailBtn').addEventListener('click', function () { copyText(appData.profile.email, 'Email copied: ' + appData.profile.email); });
+      document.getElementById('copyPhoneBtn').addEventListener('click', function () { copyText(appData.profile.phone, 'Phone copied: ' + (appData.profile.phoneDisplay || appData.profile.phone)); });
 
-      /* Command Palette */
       const cmdOverlay = document.getElementById('cmdOverlay');
       const cmdInput = document.getElementById('cmdInput');
       const cmdList = document.getElementById('cmdList');
-      const commands = [
-        { label: 'Jump to All 10 Projects', cat: 'Section', run: function () { location.hash = '#projects'; } },
-        { label: 'Jump to Interactive Engineering Labs', cat: 'Section', run: function () { location.hash = '#labs'; } },
-        { label: 'Jump to Experience & Education', cat: 'Section', run: function () { location.hash = '#experience'; } },
-        { label: 'Jump to Technical Stack', cat: 'Section', run: function () { location.hash = '#skills'; } },
-        { label: 'Jump to Contact Dock', cat: 'Section', run: function () { location.hash = '#contact'; } },
-        { label: 'Open Local Photo Previewer', cat: 'Tool', run: openPhotoModal },
-        { label: 'Copy Email (gururishiyadav@gmail.com)', cat: 'Action', run: function () { copyText('gururishiyadav@gmail.com', 'Email copied'); } },
-        { label: 'Theme: Obsidian Dark', cat: 'Theme', run: function () { applyTheme('obsidian'); showToast('Theme: Obsidian Dark'); } },
-        { label: 'Theme: Titanium Light (Recruiter Mode)', cat: 'Theme', run: function () { applyTheme('light'); showToast('Theme: Titanium Light'); } },
-        { label: 'Theme: Emerald Grid', cat: 'Theme', run: function () { applyTheme('emerald'); showToast('Theme: Emerald Grid'); } }
-      ].concat(PROJECTS.map(function (p) {
-        return { label: p.num + '. ' + p.title, cat: p.catLabel, run: function () { openCaseModal(p.id); } };
-      }));
-
+      let commands = [];
+      function rebuildCommands() {
+        commands = [
+          { label: 'Jump to All 10 Projects', cat: 'Section', run: function () { location.hash = '#projects'; } },
+          { label: 'Jump to Interactive Engineering Labs', cat: 'Section', run: function () { location.hash = '#labs'; } },
+          { label: 'Jump to Experience & Education', cat: 'Section', run: function () { location.hash = '#experience'; } },
+          { label: 'Jump to Technical Stack', cat: 'Section', run: function () { location.hash = '#skills'; } },
+          { label: 'Jump to Contact Dock', cat: 'Section', run: function () { location.hash = '#contact'; } },
+          { label: 'Copy Email (' + appData.profile.email + ')', cat: 'Action', run: function () { copyText(appData.profile.email, 'Email copied'); } },
+          { label: 'Theme: Obsidian Dark', cat: 'Theme', run: function () { applyTheme('obsidian'); showToast('Theme: Obsidian Dark'); } },
+          { label: 'Theme: Titanium Light (Recruiter Mode)', cat: 'Theme', run: function () { applyTheme('light'); showToast('Theme: Titanium Light'); } },
+          { label: 'Theme: Emerald Grid', cat: 'Theme', run: function () { applyTheme('emerald'); showToast('Theme: Emerald Grid'); } }
+        ].concat(appData.projects.map(function (p) {
+          return { label: p.num + '. ' + p.title, cat: p.catLabel, run: function () { openCaseModal(p.id); } };
+        }));
+      }
       function renderCommands(q) {
         const term = (q || '').toLowerCase().trim();
         cmdList.innerHTML = '';
@@ -2609,24 +2767,519 @@
         cmdInput.value = ''; renderCommands('');
         setTimeout(function () { cmdInput.focus(); }, 30);
       }
-      function closeCmd() {
-        cmdOverlay.classList.remove('open'); cmdOverlay.setAttribute('aria-hidden', 'true');
-      }
+      function closeCmd() { cmdOverlay.classList.remove('open'); cmdOverlay.setAttribute('aria-hidden', 'true'); }
       document.getElementById('cmdTrigger').addEventListener('click', openCmd);
       document.getElementById('cmdClose').addEventListener('click', closeCmd);
       cmdOverlay.addEventListener('click', function (e) { if (e.target === cmdOverlay) closeCmd(); });
       cmdInput.addEventListener('input', function () { renderCommands(cmdInput.value); });
 
+      /* ======================================================================
+         8. HIDDEN PRIVATE ADMIN ACCESS & GITHUB-BACKED ADMIN STUDIO
+         ====================================================================== */
+      const adminLoginModal = document.getElementById('adminLoginModal');
+      const adminStudioModal = document.getElementById('adminStudioModal');
+      const adminFloatPill = document.getElementById('adminFloatPill');
+      const unsavedDot = document.getElementById('unsavedDot');
+
+      function markDirty(dirty) {
+        hasUnsavedChanges = dirty;
+        unsavedDot.classList.toggle('show', dirty);
+      }
+
+      function triggerAdminAccess() {
+        if (adminLoggedIn) {
+          openAdminStudio();
+          return;
+        }
+        document.getElementById('alOwner').value = ghCfg.owner;
+        document.getElementById('alRepo').value = ghCfg.repo;
+        document.getElementById('alBranch').value = ghCfg.branch;
+        document.getElementById('alPat').value = sessionPat;
+        adminLoginModal.classList.add('open');
+        adminLoginModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeAdminLogin() {
+        adminLoginModal.classList.remove('open');
+        adminLoginModal.setAttribute('aria-hidden', 'true');
+      }
+
+      function openAdminStudio() {
+        adminStudioModal.classList.add('open');
+        adminStudioModal.setAttribute('aria-hidden', 'false');
+        document.getElementById('pubRepoLabel').textContent = ghCfg.owner + '/' + ghCfg.repo + ' (' + ghCfg.branch + ')';
+        document.getElementById('asStatusPill').textContent = adminOfflineMode ? 'Offline Preview Mode' : ('Connected · ' + ghCfg.owner + '/' + ghCfg.repo);
+        renderAdminProjects();
+        renderAdminProfileForm();
+        scanGitHubMedia();
+      }
+
+      function closeAdminStudio() {
+        adminStudioModal.classList.remove('open');
+        adminStudioModal.setAttribute('aria-hidden', 'true');
+      }
+
+      function logoutAdmin() {
+        adminLoggedIn = false;
+        adminOfflineMode = false;
+        sessionPat = '';
+        localStorage.removeItem(GH_PAT_KEY);
+        adminFloatPill.classList.remove('visible');
+        closeAdminStudio();
+        showToast('Logged out & GitHub token cleared.');
+      }
+
+      document.getElementById('alClose').addEventListener('click', closeAdminLogin);
+      document.getElementById('asClose').addEventListener('click', closeAdminStudio);
+      document.getElementById('openAdminStudioBtn').addEventListener('click', openAdminStudio);
+      document.getElementById('quickLogoutBtn').addEventListener('click', logoutAdmin);
+      document.getElementById('pubLogoutBtn').addEventListener('click', logoutAdmin);
+      document.getElementById('alGuideToggle').addEventListener('click', function () {
+        const box = document.getElementById('alGuideBox');
+        box.style.display = box.style.display === 'none' ? 'block' : 'none';
+      });
+
+      document.getElementById('alSubmitBtn').addEventListener('click', async function () {
+        ghCfg.owner = document.getElementById('alOwner').value.trim() || DEFAULT_GH.owner;
+        ghCfg.repo = document.getElementById('alRepo').value.trim() || DEFAULT_GH.repo;
+        ghCfg.branch = document.getElementById('alBranch').value.trim() || DEFAULT_GH.branch;
+        localStorage.setItem(GH_CFG_KEY, JSON.stringify(ghCfg));
+
+        const pat = document.getElementById('alPat').value.trim();
+        if (!pat) { showToast('Please paste your GitHub PAT.'); return; }
+        try {
+          const res = await fetch(apiBase(), { headers: { Authorization: 'Bearer ' + pat, Accept: 'application/vnd.github+json' } });
+          if (!res.ok) { showToast('GitHub auth failed (HTTP ' + res.status + ').'); return; }
+          const repoInfo = await res.json();
+          if (repoInfo.permissions && !repoInfo.permissions.push) {
+            showToast('Token is read-only. Grant Contents: Read & Write.');
+            return;
+          }
+          sessionPat = pat;
+          if (document.getElementById('alRemember').checked) localStorage.setItem(GH_PAT_KEY, pat);
+          else localStorage.removeItem(GH_PAT_KEY);
+          adminLoggedIn = true;
+          adminOfflineMode = false;
+          adminFloatPill.classList.add('visible');
+          closeAdminLogin();
+          openAdminStudio();
+          showToast('Authenticated with ' + ghCfg.owner + '/' + ghCfg.repo);
+        } catch (e) {
+          showToast('Network error verifying GitHub token.');
+        }
+      });
+
+      document.getElementById('alOfflineBtn').addEventListener('click', function () {
+        adminLoggedIn = true;
+        adminOfflineMode = true;
+        adminFloatPill.classList.add('visible');
+        closeAdminLogin();
+        openAdminStudio();
+        showToast('Admin Studio opened in Offline Preview Mode.');
+      });
+
+      /* Admin Tab Switcher */
+      document.querySelectorAll('.admin-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-atab');
+          document.querySelectorAll('.admin-tab').forEach(function (b) { b.classList.toggle('active', b === tab); });
+          document.querySelectorAll('.admin-panel').forEach(function (p) { p.classList.toggle('active', p.id === target); });
+        });
+      });
+
+      /* TAB 1: MEDIA LIBRARY */
+      async function scanGitHubMedia() {
+        const grid = document.getElementById('admMediaGrid');
+        grid.innerHTML = '<div class="mono" style="font-size:12px;color:var(--text-muted);padding:12px;">Scanning repository images...</div>';
+        const headers = { Accept: 'application/vnd.github+json' };
+        if (sessionPat) headers.Authorization = 'Bearer ' + sessionPat;
+        const found = [];
+        for (const dir of ['', 'images']) {
+          try {
+            const url = dir ? (apiBase() + '/contents/' + dir + '?ref=' + ghCfg.branch) : (apiBase() + '/contents?ref=' + ghCfg.branch);
+            const res = await fetch(url, { headers: headers });
+            if (res.ok) {
+              const items = await res.json();
+              if (Array.isArray(items)) {
+                items.forEach(function (f) {
+                  if (f.type === 'file' && /\.(jpe?g|png|webp|gif|svg)$/i.test(f.name)) {
+                    found.push({ path: f.path, name: f.name, sha: f.sha, url: f.download_url || (rawBase() + '/' + encodeURI(f.path)) });
+                  }
+                });
+              }
+            }
+          } catch (e) {}
+        }
+        repoMediaList = found;
+        if (!found.length) {
+          grid.innerHTML = '<div class="mono" style="font-size:12px;color:var(--text-muted);padding:12px;">No images found in repo yet. Upload above!</div>';
+          return;
+        }
+        const projOpts = appData.projects.map(function (p, i) { return '<option value="' + i + '">' + p.num + '. ' + p.title.slice(0, 24) + '</option>'; }).join('');
+        grid.innerHTML = found.map(function (m, i) {
+          return '<div class="adm-media-card">' +
+            '<div class="adm-media-thumb"><img src="' + m.url + '" alt="' + m.name + '" /></div>' +
+            '<div class="adm-media-body">' +
+              '<div class="mono" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="' + m.path + '">' + m.path + '</div>' +
+              '<div style="display:flex;gap:4px;"><select id="mSel-' + i + '" class="adm-select" style="padding:4px 6px;font-size:10.5px;">' + projOpts + '</select></div>' +
+              '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+                '<button type="button" class="btn-sm-glass" style="padding:4px 7px;font-size:10px;" data-mact="profile" data-mpath="' + m.path + '">Profile</button>' +
+                '<button type="button" class="btn-sm-glass" style="padding:4px 7px;font-size:10px;" data-mact="cover" data-mpath="' + m.path + '" data-midx="' + i + '">Set Cover</button>' +
+                '<button type="button" class="btn-sm-glass" style="padding:4px 7px;font-size:10px;" data-mact="gallery" data-mpath="' + m.path + '" data-midx="' + i + '">+Gallery</button>' +
+                '<button type="button" class="btn-danger" style="padding:4px 7px;font-size:10px;" data-mact="delete" data-mpath="' + m.path + '" data-msha="' + m.sha + '">' + (pendingDeletePath === m.path ? 'Confirm?' : 'Del') + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        grid.querySelectorAll('[data-mact]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const act = btn.getAttribute('data-mact');
+            const path = btn.getAttribute('data-mpath');
+            if (act === 'profile') {
+              appData.profile.portrait = path;
+              markDirty(true); renderAll(); renderAdminProfileForm();
+              showToast('Profile photo set to ' + path);
+            } else if (act === 'cover' || act === 'gallery') {
+              const idx = parseInt(document.getElementById('mSel-' + btn.getAttribute('data-midx')).value, 10);
+              const pr = appData.projects[idx];
+              if (!pr) return;
+              pr.images = pr.images || [];
+              if (act === 'cover') { pr.images[0] = path; }
+              else if (pr.images.indexOf(path) === -1) { pr.images.push(path); }
+              markDirty(true); renderAll(); renderAdminProjects();
+              showToast('Assigned ' + path + ' to project #' + pr.num);
+            } else if (act === 'delete') {
+              deleteMediaFromGitHub(path, btn.getAttribute('data-msha'));
+            }
+          });
+        });
+      }
+
+      async function uploadFilesSerially(files) {
+        if (!sessionPat) { showToast('Log in with your GitHub PAT to upload.'); return; }
+        if (!files || !files.length) { showToast('Select at least one image.'); return; }
+        const dest = document.getElementById('admUploadDest').value;
+        const wrap = document.getElementById('admProgressWrap');
+        const txt = document.getElementById('admProgressText');
+        const pct = document.getElementById('admProgressPct');
+        const fill = document.getElementById('admProgressFill');
+        wrap.style.display = 'block';
+
+        let ok = 0;
+        for (let i = 0; i < files.length; i++) {
+          const f = files[i];
+          const clean = f.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-');
+          const repoPath = dest === 'portrait' ? 'profile.jpg' : ('images/' + clean);
+          txt.textContent = 'Uploading (' + (i + 1) + '/' + files.length + '): ' + repoPath;
+          const p = Math.round((i / files.length) * 100);
+          pct.textContent = p + '%'; fill.style.width = p + '%';
+          try {
+            const b64 = bufferToBase64(await f.arrayBuffer());
+            let sha;
+            const chk = await fetch(apiBase() + '/contents/' + repoPath + '?ref=' + ghCfg.branch, {
+              headers: { Authorization: 'Bearer ' + sessionPat, Accept: 'application/vnd.github+json' }
+            });
+            if (chk.ok) sha = (await chk.json()).sha;
+            const put = await fetch(apiBase() + '/contents/' + repoPath, {
+              method: 'PUT',
+              headers: { Authorization: 'Bearer ' + sessionPat, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+              body: JSON.stringify(Object.assign({ message: 'Upload ' + repoPath + ' via Admin Studio', content: b64, branch: ghCfg.branch }, sha ? { sha: sha } : {}))
+            });
+            if (put.ok) ok++;
+          } catch (e) {}
+        }
+        pct.textContent = '100%'; fill.style.width = '100%';
+        txt.textContent = 'Uploaded ' + ok + '/' + files.length + ' file(s) to GitHub.';
+        showToast('Uploaded ' + ok + ' image(s) to GitHub!');
+        scanGitHubMedia();
+      }
+
+      async function deleteMediaFromGitHub(path, sha) {
+        if (!sessionPat) { showToast('Log in with your GitHub PAT first.'); return; }
+        if (pendingDeletePath !== path) {
+          pendingDeletePath = path;
+          scanGitHubMedia();
+          showToast('Click "Confirm?" on ' + path + ' to delete.');
+          return;
+        }
+        pendingDeletePath = null;
+        try {
+          const res = await fetch(apiBase() + '/contents/' + path, {
+            method: 'DELETE',
+            headers: { Authorization: 'Bearer ' + sessionPat, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: 'Delete ' + path + ' via Admin Studio', sha: sha, branch: ghCfg.branch })
+          });
+          if (res.ok) { showToast('Deleted ' + path); scanGitHubMedia(); }
+          else showToast('Delete failed (HTTP ' + res.status + ')');
+        } catch (e) { showToast('Network error deleting file.'); }
+      }
+
+      document.getElementById('admUploadBtn').addEventListener('click', function () { uploadFilesSerially(document.getElementById('admFileInput').files); });
+      document.getElementById('admRefreshMediaBtn').addEventListener('click', scanGitHubMedia);
+      const dz = document.getElementById('admDropzone');
+      ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); }); });
+      dz.addEventListener('drop', function (e) { if (e.dataTransfer.files && e.dataTransfer.files.length) uploadFilesSerially(e.dataTransfer.files); });
+
+      /* TAB 2: PROJECTS MANAGER */
+      const CAT_LABELS = { 'power-ev': 'Power & EV', 'robotics-iot': 'Robotics & IoT', 'embedded-control': 'Embedded & Control', innovation: 'Innovation & Leadership' };
+      function renderAdminProjects() {
+        document.getElementById('admProjCount').textContent = appData.projects.length;
+        const list = document.getElementById('admProjList');
+        list.innerHTML = appData.projects.map(function (p, i) {
+          return '<div class="adm-row-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+            '<div style="min-width:0;"><div style="font-size:13px;font-weight:700;">' + p.num + '. ' + p.title + '</div><div class="mono" style="font-size:11px;color:var(--text-muted);">' + p.catLabel + ' · ' + ((p.images && p.images[0]) || 'SVG Schematic') + '</div></div>' +
+            '<div style="display:flex;gap:5px;flex-shrink:0;">' +
+              '<button type="button" class="btn-sm-glass" data-pmove="-1" data-pidx="' + i + '">&uarr;</button>' +
+              '<button type="button" class="btn-sm-glass" data-pmove="1" data-pidx="' + i + '">&darr;</button>' +
+              '<button type="button" class="btn-sm-primary" data-pedit="' + i + '">Edit</button>' +
+              '<button type="button" class="btn-danger" data-pdel="' + i + '">Del</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        list.querySelectorAll('[data-pedit]').forEach(function (b) { b.addEventListener('click', function () { openProjectEditor(parseInt(b.getAttribute('data-pedit'), 10)); }); });
+        list.querySelectorAll('[data-pdel]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            appData.projects.splice(parseInt(b.getAttribute('data-pdel'), 10), 1);
+            markDirty(true); renderAll(); renderAdminProjects();
+          });
+        });
+        list.querySelectorAll('[data-pmove]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            const idx = parseInt(b.getAttribute('data-pidx'), 10);
+            const dir = parseInt(b.getAttribute('data-pmove'), 10);
+            const target = idx + dir;
+            if (target < 0 || target >= appData.projects.length) return;
+            const tmp = appData.projects[idx]; appData.projects[idx] = appData.projects[target]; appData.projects[target] = tmp;
+            markDirty(true); renderAll(); renderAdminProjects();
+          });
+        });
+      }
+
+      function openProjectEditor(idx) {
+        const ed = document.getElementById('admProjEditor');
+        ed.style.display = 'block';
+        document.getElementById('peIdx').value = idx;
+        const p = idx >= 0 ? appData.projects[idx] : { num: String(appData.projects.length + 1).padStart(2, '0'), cat: 'power-ev', title: '', affil: '', summary: '', bullets: [], tags: [], images: [], liveUrl: '', liveLabel: '' };
+        document.getElementById('peNum').value = p.num || '';
+        document.getElementById('peCat').value = p.cat || 'power-ev';
+        document.getElementById('peTitle').value = p.title || '';
+        document.getElementById('peAffil').value = p.affil || '';
+        document.getElementById('peSummary').value = p.summary || '';
+        document.getElementById('peBullets').value = (p.bullets || []).join('\n');
+        document.getElementById('peTags').value = (p.tags || []).join(', ');
+        document.getElementById('peImages').value = (p.images || []).join(', ');
+        document.getElementById('peUrl').value = p.liveUrl || '';
+        document.getElementById('peUrlLabel').value = p.liveLabel || '';
+      }
+
+      document.getElementById('admNewProjBtn').addEventListener('click', function () { openProjectEditor(-1); });
+      document.getElementById('peCancelBtn').addEventListener('click', function () { document.getElementById('admProjEditor').style.display = 'none'; });
+      document.getElementById('peSaveBtn').addEventListener('click', function () {
+        const idx = parseInt(document.getElementById('peIdx').value, 10);
+        const cat = document.getElementById('peCat').value;
+        const title = document.getElementById('peTitle').value.trim();
+        if (!title) { showToast('Project title is required.'); return; }
+        const existing = idx >= 0 ? appData.projects[idx] : {};
+        const obj = Object.assign({}, existing, {
+          id: existing.id || ('proj-' + Date.now()),
+          num: document.getElementById('peNum').value.trim() || '11',
+          cat: cat,
+          catLabel: CAT_LABELS[cat] || 'Engineering',
+          title: title,
+          affil: document.getElementById('peAffil').value.trim(),
+          summary: document.getElementById('peSummary').value.trim(),
+          bullets: document.getElementById('peBullets').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
+          tags: document.getElementById('peTags').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+          images: document.getElementById('peImages').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+          liveUrl: document.getElementById('peUrl').value.trim(),
+          liveLabel: document.getElementById('peUrlLabel').value.trim()
+        });
+        if (idx >= 0) appData.projects[idx] = obj; else appData.projects.push(obj);
+        document.getElementById('admProjEditor').style.display = 'none';
+        markDirty(true); renderAll(); renderAdminProjects();
+        showToast('Project saved to draft.');
+      });
+
+      /* TAB 3: PROFILE, EXPERIENCE & SKILLS */
+      function renderAdminProfileForm() {
+        const p = appData.profile;
+        document.getElementById('apName').value = p.name || '';
+        document.getElementById('apPortrait').value = p.portrait || 'profile.jpg';
+        document.getElementById('apAvail').value = p.avail || '';
+        document.getElementById('apRoles').value = (p.roles || []).join('\n');
+        document.getElementById('apSummary').value = p.summary || '';
+        document.getElementById('apEmail').value = p.email || '';
+        document.getElementById('apPhone').value = p.phoneDisplay || p.phone || '';
+        document.getElementById('apLinkedin').value = p.linkedin || '';
+        document.getElementById('apSubstack').value = p.substack || '';
+        document.getElementById('apLunaris').value = p.lunaris || '';
+        document.getElementById('apSkillLync').value = p.skillLyncProfile || '';
+
+        document.getElementById('apKpis').innerHTML = (p.kpis || []).map(function (k, i) {
+          return '<div class="adm-row-card"><div class="adm-grid-2"><input class="adm-input mono" data-kpi="' + i + '" data-kf="num" value="' + k.num + '" /><input class="adm-input" data-kpi="' + i + '" data-kf="accent" value="' + k.accent + '" /></div><input class="adm-input" style="margin-top:6px;" data-kpi="' + i + '" data-kf="label" value="' + k.label + '" /></div>';
+        }).join('');
+        document.querySelectorAll('[data-kpi]').forEach(function (inp) {
+          inp.addEventListener('input', function () {
+            appData.profile.kpis[parseInt(inp.getAttribute('data-kpi'), 10)][inp.getAttribute('data-kf')] = inp.value;
+            markDirty(true); renderProfile();
+          });
+        });
+
+        document.getElementById('apExpList').innerHTML = (appData.experience || []).map(function (e, i) {
+          return '<div class="adm-row-card adm-grid-3"><input class="adm-input" data-ex="' + i + '" data-ef="role" value="' + e.role + '" /><input class="adm-input" data-ex="' + i + '" data-ef="org" value="' + e.org + '" /><div style="display:flex;gap:5px;"><input class="adm-input mono" data-ex="' + i + '" data-ef="date" value="' + e.date + '" /><button type="button" class="btn-danger" data-exdel="' + i + '">&times;</button></div></div>';
+        }).join('');
+        document.querySelectorAll('[data-ex]').forEach(function (inp) {
+          inp.addEventListener('input', function () { appData.experience[parseInt(inp.getAttribute('data-ex'), 10)][inp.getAttribute('data-ef')] = inp.value; markDirty(true); renderJourneyAndSkills(); });
+        });
+        document.querySelectorAll('[data-exdel]').forEach(function (b) {
+          b.addEventListener('click', function () { appData.experience.splice(parseInt(b.getAttribute('data-exdel'), 10), 1); markDirty(true); renderJourneyAndSkills(); renderAdminProfileForm(); });
+        });
+
+        document.getElementById('apEduList').innerHTML = (appData.education || []).map(function (e, i) {
+          return '<div class="adm-row-card adm-grid-3"><input class="adm-input" data-ed="' + i + '" data-edf="role" value="' + e.role + '" /><input class="adm-input" data-ed="' + i + '" data-edf="org" value="' + e.org + '" /><div style="display:flex;gap:5px;"><input class="adm-input mono" data-ed="' + i + '" data-edf="date" value="' + e.date + '" /><button type="button" class="btn-danger" data-eddel="' + i + '">&times;</button></div></div>';
+        }).join('');
+        document.querySelectorAll('[data-ed]').forEach(function (inp) {
+          inp.addEventListener('input', function () { appData.education[parseInt(inp.getAttribute('data-ed'), 10)][inp.getAttribute('data-edf')] = inp.value; markDirty(true); renderJourneyAndSkills(); });
+        });
+        document.querySelectorAll('[data-eddel]').forEach(function (b) {
+          b.addEventListener('click', function () { appData.education.splice(parseInt(b.getAttribute('data-eddel'), 10), 1); markDirty(true); renderJourneyAndSkills(); renderAdminProfileForm(); });
+        });
+
+        document.getElementById('apSkillsList').innerHTML = (appData.skills || []).map(function (s, i) {
+          return '<div class="adm-row-card adm-grid-2"><input class="adm-input" data-sk="' + i + '" data-skf="title" value="' + s.title + '" /><input class="adm-input mono" data-sk="' + i + '" data-skf="items" value="' + (s.items || []).join(', ') + '" /></div>';
+        }).join('');
+        document.querySelectorAll('[data-sk]').forEach(function (inp) {
+          inp.addEventListener('input', function () {
+            const idx = parseInt(inp.getAttribute('data-sk'), 10);
+            if (inp.getAttribute('data-skf') === 'title') appData.skills[idx].title = inp.value;
+            else appData.skills[idx].items = inp.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+            markDirty(true); renderJourneyAndSkills();
+          });
+        });
+      }
+
+      ['apName', 'apPortrait', 'apAvail', 'apRoles', 'apSummary', 'apEmail', 'apPhone', 'apLinkedin', 'apSubstack', 'apLunaris', 'apSkillLync'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', function () {
+          const p = appData.profile;
+          p.name = document.getElementById('apName').value;
+          p.portrait = document.getElementById('apPortrait').value.trim() || 'profile.jpg';
+          p.avail = document.getElementById('apAvail').value;
+          p.roles = document.getElementById('apRoles').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+          p.summary = document.getElementById('apSummary').value;
+          p.email = document.getElementById('apEmail').value.trim();
+          p.phoneDisplay = document.getElementById('apPhone').value.trim();
+          p.phone = p.phoneDisplay.replace(/\s+/g, '');
+          p.linkedin = document.getElementById('apLinkedin').value.trim();
+          p.substack = document.getElementById('apSubstack').value.trim();
+          p.lunaris = document.getElementById('apLunaris').value.trim();
+          p.skillLyncProfile = document.getElementById('apSkillLync').value.trim();
+          markDirty(true); renderProfile();
+        });
+      });
+
+      document.getElementById('apAddExpBtn').addEventListener('click', function () {
+        appData.experience.unshift({ role: 'New Role', org: 'Organization', date: '2026 – Present' });
+        markDirty(true); renderJourneyAndSkills(); renderAdminProfileForm();
+      });
+      document.getElementById('apAddEduBtn').addEventListener('click', function () {
+        appData.education.unshift({ role: 'New Degree', org: 'Institution', date: '2026' });
+        markDirty(true); renderJourneyAndSkills(); renderAdminProfileForm();
+      });
+
+      /* TAB 4: PUBLISH & BACKUP */
+      document.getElementById('pubLiveBtn').addEventListener('click', async function () {
+        if (!sessionPat) { showToast('Log in with your GitHub PAT to publish live.'); return; }
+        const resBox = document.getElementById('pubResultBox');
+        resBox.textContent = 'Publishing portfolio-data.json to GitHub...';
+        try {
+          let sha;
+          const chk = await fetch(apiBase() + '/contents/' + ghCfg.dataFile + '?ref=' + ghCfg.branch, {
+            headers: { Authorization: 'Bearer ' + sessionPat, Accept: 'application/vnd.github+json' }
+          });
+          if (chk.ok) sha = (await chk.json()).sha;
+          const put = await fetch(apiBase() + '/contents/' + ghCfg.dataFile, {
+            method: 'PUT',
+            headers: { Authorization: 'Bearer ' + sessionPat, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.assign({
+              message: 'Update portfolio-data.json via Admin Studio',
+              content: utf8ToBase64(JSON.stringify(appData, null, 2)),
+              branch: ghCfg.branch
+            }, sha ? { sha: sha } : {}))
+          });
+          if (put.ok) {
+            markDirty(false);
+            resBox.textContent = 'Published live! Site URL: https://' + ghCfg.owner + '.github.io/' + ghCfg.repo + '/';
+            showToast('Published live to GitHub!');
+          } else {
+            resBox.textContent = 'Publish failed (HTTP ' + put.status + '). Check token permissions.';
+          }
+        } catch (e) { resBox.textContent = 'Network error publishing to GitHub.'; }
+      });
+
+      document.getElementById('pubDownloadBtn').addEventListener('click', function () {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' }));
+        a.download = 'portfolio-data.json';
+        a.click();
+        showToast('Downloaded portfolio-data.json');
+      });
+
+      document.getElementById('pubImportBtn').addEventListener('click', function () { document.getElementById('pubImportInput').click(); });
+      document.getElementById('pubImportInput').addEventListener('change', function (e) {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (parsed && parsed.profile && Array.isArray(parsed.projects)) {
+              appData = parsed;
+              markDirty(true); renderAll(); renderAdminProjects(); renderAdminProfileForm();
+              showToast('Imported portfolio-data.json');
+            }
+          } catch (err) { showToast('Invalid JSON file.'); }
+        };
+        reader.readAsText(f);
+      });
+
+      document.getElementById('pubResetBtn').addEventListener('click', function () {
+        appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        markDirty(true); renderAll(); renderAdminProjects(); renderAdminProfileForm();
+        showToast('Reset to built-in defaults.');
+      });
+
+      /* 3 Hidden Owner Entry Points: #admin / ?admin=1, Ctrl/Cmd+Shift+A, 5x Footer Tap */
+      let copyClicks = 0, copyTimer = null;
+      document.getElementById('copyrightTrigger').addEventListener('click', function () {
+        copyClicks++;
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () { copyClicks = 0; }, 1600);
+        if (copyClicks >= 5) { copyClicks = 0; triggerAdminAccess(); }
+      });
+
       document.addEventListener('keydown', function (e) {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          triggerAdminAccess();
+        } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
           if (cmdOverlay.classList.contains('open')) closeCmd(); else openCmd();
         } else if (e.key === 'Escape') {
           if (cmdOverlay.classList.contains('open')) closeCmd();
           if (caseModal.classList.contains('open')) closeCaseModal();
-          if (photoModal.classList.contains('open')) closePhotoModal();
+          if (adminLoginModal.classList.contains('open')) closeAdminLogin();
+          if (adminStudioModal.classList.contains('open')) closeAdminStudio();
         }
       });
+
+      /* Boot */
+      renderAll();
+      hydrateFromGitHub();
+      if (location.hash === '#admin' || new URLSearchParams(location.search).get('admin') === '1') {
+        triggerAdminAccess();
+      }
     })();
   </script>
 </body>
